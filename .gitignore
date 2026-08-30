@@ -25,7 +25,6 @@ src/docker-compose-dev
 .coverage
 coverage.xml
 archery_custom
-static/
 local_settings.py
 nohup.out
 
