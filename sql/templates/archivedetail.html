@@ -121,11 +121,13 @@
                 <hr/>
                 <div class="form-group">
                     <div class="left">
-                        <div class="switch switch-small">
+                        <!-- ST5：bootstrap-switch → BS5 原生 form-switch -->
+                        <div class="form-check form-switch">
                             <label>
                                 <input id="state"
                                        key="state"
                                        value="{{ archive_config.state }}"
+                                       class="form-check-input" role="switch"
                                        type="checkbox">
                             </label>
                         </div>
@@ -260,18 +262,15 @@
 
 {% block js %}
     {% load static %}
-    <link href="{% static 'bootstrap-switch/css/bootstrap-switch.min.css' %}" rel="stylesheet" type="text/css"/>
-    <script src="{% static 'bootstrap-switch/js/bootstrap-switch.min.js' %}"></script>
     <script>
-        // 系统设置checkbox事件
+        // ST5：bootstrap-switch 替换为 BS5 原生 form-switch
+        // 初始状态按 value 渲染选中态（后端 BooleanField 渲染为 'True'/'False'；程序化设置不触发 change，无多余请求）
         $('input[type="checkbox"]').each(function (i) {
-            if ($(this).val() === 'True') {
-                $(this).bootstrapSwitch('state', true);
-            } else {
-                $(this).bootstrapSwitch('state', false);
-            }
+            $(this).prop('checked', $(this).val() === 'True');
         });
-        $('input[type="checkbox"]').on('switchChange.bootstrapSwitch', function (event, state) {
+        // switchChange.bootstrapSwitch → 原生 change，state 取 this.checked
+        $('input[type="checkbox"]').on('change', function (event) {
+            var state = this.checked;
             // 修改状态
             $.ajax({
                 type: "post",

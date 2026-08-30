@@ -48,13 +48,71 @@
 
 {% block js %}
     {% load static %}
-    <link href="{% static 'bootstrap-editable/css/bootstrap-editable.css' %}" rel="stylesheet">
-    <script src="{% static 'bootstrap-table/extensions/editable/bootstrap-table-editable.js' %}"></script>
-    <script src="{% static 'bootstrap-editable/js/bootstrap-editable.js' %}"></script>
     <script src="{% static 'bs5/bootstrap-table/bootstrap-table-export.min.js' %}"></script>
     <script src="{% static 'bootstrap-table/js/tableExport.min.js' %}"></script>
     <script src="{% static 'sql-formatter/sql-formatter.min.js' %}"></script>
     <script>
+        // ST5：参数值内联编辑自研轻量实现（替换 bootstrap-editable/x-editable）
+        // HTML 转义（row 原始字段未经 bsTable escape，拼属性前须自行转义）
+        function escapeHtml(s) {
+            if (s === null || s === undefined) return '';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // HTML 实体解码（浏览器原生解析，与 escapeHtml 对称）
+        function decodeHtml(s) {
+            if (s === null || s === undefined) return '';
+            var t = document.createElement('textarea');
+            t.innerHTML = String(s);
+            return t.value;
+        }
+
+        // 运行参数值列：可修改的行渲染为内联输入框，其余纯文本展示
+        // 对 value 先解码（兼容 bsTable escape:true 的预转义）再统一转义，
+        // 无论 escape 是否开启，拼入属性均安全
+        function paramValueFormatter(value, row, index) {
+            if (!row.editable) {
+                return value;
+            }
+            var safe = escapeHtml(decodeHtml(value));
+            return '<input type="text" class="form-control form-control-sm param-value-input"'
+                + ' data-variable-name="' + escapeHtml(row.variable_name) + '"'
+                + ' data-original="' + safe + '" value="' + safe + '">';
+        }
+
+        // 值变更（失焦或回车）保存：未变化不提交；空值还原并提示
+        $(document).on('change', '.param-value-input', function () {
+            var $input = $(this);
+            var original = $input.attr('data-original');
+            var newValue = $input.val();
+            if (newValue === original) {
+                return;
+            }
+            if (!newValue) {
+                alert('参数值不能为空');
+                $input.val(original);
+                return;
+            }
+            $.ajax({
+                type: "post",
+                url: "/param/edit/",
+                data: {
+                    instance_id: $("#instance").val(),
+                    variable_name: $input.attr('data-variable-name'),
+                    runtime_value: newValue
+                },
+                success: function (data) {
+                    alert(data.msg);
+                    get_param_list()
+                },
+                error: function (data) {
+                    alert(data.msg);
+                    get_param_list()
+                }
+            });
+        });
+
         function get_param_list() {
             $("#editable-div").show();
             if ($("#instance").val()) {
@@ -99,31 +157,6 @@
                             instance_id: $("#instance").val()
                         }
                     },
-                    onEditableSave: function (field, row, oldValue, $el) {
-                        if (row.editable) {
-                            $.ajax({
-                                type: "post",
-                                url: "/param/edit/",
-                                data: {
-                                    instance_id: $("#instance").val(),
-                                    variable_name: row.variable_name,
-                                    runtime_value: row.runtime_value
-                                },
-                                success: function (data) {
-                                    alert(data.msg);
-                                    get_param_list()
-                                },
-                                error: function (data) {
-                                    alert(data.msg);
-                                    get_param_list()
-
-                                }
-                            });
-                        } else {
-                            alert('请先在参数模板中配置该参数！');
-                            get_param_list()
-                        }
-                    },
                     columns: [{
                         title: '参数名',
                         field: 'variable_name',
@@ -137,15 +170,7 @@
                     }, {
                         title: '运行参数值',
                         field: 'runtime_value',
-                        editable: {
-                            type: 'text',
-                            title: '修改参数值',
-                            placement: 'bottom',
-                            emptytext: '-',
-                            validate: function (v) {
-                                if (!v) return '参数值不能为空';
-                            }
-                        }
+                        formatter: paramValueFormatter
                     }, {
                         title: '默认参数值',
                         field: 'default_value'

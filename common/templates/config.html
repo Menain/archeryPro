@@ -187,12 +187,12 @@
                                 <label for="enable_backup_switch"
                                        class="col-sm-4 control-label">ENABLE_BACKUP_SWITCH</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="enable_backup_switch"
                                                    key="enable_backup_switch"
                                                    value="{{ config.enable_backup_switch }}"
-                                                   type="checkbox" />
+                                                   class="form-check-input" role="switch" type="checkbox" />
                                             是否开启备份选项(默认关闭, 强制要求备份)
                                         </label>
                                     </div>
@@ -202,12 +202,12 @@
                                 <label for="auto_review"
                                        class="col-sm-4 control-label">AUTO_REVIEW</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="auto_review"
                                                    key="auto_review"
                                                    value="{{ config.auto_review }}"
-                                                   type="checkbox" />
+                                                   class="form-check-input" role="switch" type="checkbox" />
                                             是否开启SQL上线自动审批
                                         </label>
                                     </div>
@@ -278,12 +278,12 @@
                                 <label for="manual"
                                        class="col-sm-4 control-label">MANNUAL</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="manual"
                                                    key="manual"
                                                    value="{{ config.manual }}"
-                                                   type="checkbox" />
+                                                   class="form-check-input" role="switch" type="checkbox" />
                                             是否开启SQL上线手工执行确认
                                         </label>
                                     </div>
@@ -293,12 +293,12 @@
                                 <label for="ddl_dml_separation"
                                        class="col-sm-4 control-label">DDL_DML_SEPARATION</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="ddl_dml_separation"
                                                    key="ddl_dml_separation"
                                                    value="{{ config.ddl_dml_separation }}"
-                                                   type="checkbox" />
+                                                   class="form-check-input" role="switch" type="checkbox" />
                                             是否禁止DDL和DML在SQL上线同时提交(MySQL)
                                         </label>
                                     </div>
@@ -308,11 +308,11 @@
                                 <label for="ban_self_audit"
                                        class="col-sm-4 control-label">BAN_SELF_AUDIT</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <input id="ban_self_audit"
                                                   key="ban_self_audit"
                                                   value="{{ config.ban_self_audit }}"
-                                                  type="checkbox" />
+                                                  class="form-check-input" role="switch" type="checkbox" />
                                         <label for="ban_self_audit" title="ON：禁止自审。OFF：允许自己审批自己的工单">禁止自审工单(管理员除外)</label>
                                     </div>
                                 </div>
@@ -321,12 +321,12 @@
                                 <label for="real_row_count"
                                        class="col-sm-4 control-label">REAL_ROW_COUNT</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="real_row_count"
                                                    key="real_row_count"
                                                    value="{{ config.real_row_count }}"
-                                                   type="checkbox">
+                                                   class="form-check-input" role="switch" type="checkbox">
                                             是否获取DML真实影响行数(MySQL、MongoDB)
                                         </label>
                                     </div>
@@ -365,11 +365,11 @@
                                 <label for="data_masking"
                                        class="col-sm-4 control-label">DATA_MASKING</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="data_masking"
                                                    key="data_masking"
-                                                   value="{{ config.data_masking }}" type="checkbox" />
+                                                   value="{{ config.data_masking }}" class="form-check-input" role="switch" type="checkbox" />
                                             是否开启动态脱敏
                                         </label>
                                     </div>
@@ -379,11 +379,11 @@
                                 <label for="query_check"
                                        class="col-sm-4 control-label">QUERY_CHECK</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="query_check"
                                                    key="query_check"
-                                                   value="{{ config.query_check }}" type="checkbox" />
+                                                   value="{{ config.query_check }}" class="form-check-input" role="switch" type="checkbox" />
                                             是否开启脱敏校验(无法脱敏的语句会抛错)
                                         </label>
                                     </div>
@@ -393,11 +393,11 @@
                                 <label for="disable_star"
                                        class="col-sm-4 control-label">DISABLE_STAR</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="disable_star"
                                                    key="disable_star"
-                                                   value="{{ config.disable_star }}" type="checkbox" />
+                                                   value="{{ config.disable_star }}" class="form-check-input" role="switch" type="checkbox" />
                                             禁止在查询时使用 *
                                         </label>
                                     </div>
@@ -673,7 +673,7 @@
                                 <label for="sqladvisor"
                                        class="col-sm-4 control-label">SQLADVISOR_PATH</label>
                                 <div class="col-sm-5">
-                                    <div class="switch switch-small">
+                                    <div>
                                         <input type="text" class="form-control" id="sqladvisor" key="sqladvisor"
                                                value="{{ config.sqladvisor }}"
                                                placeholder="SQLADVISOR路径" />
@@ -684,7 +684,7 @@
                                 <label for="soar"
                                        class="col-sm-4 control-label">SOAR_PATH</label>
                                 <div class="col-sm-5">
-                                    <div class="switch switch-small">
+                                    <div>
                                         <input type="text" class="form-control" id="soar" key="soar"
                                                value="{{ config.soar }}"
                                                placeholder="SOAR路径" />
@@ -695,7 +695,7 @@
                                 <label for="soar_test_dsn"
                                        class="col-sm-4 control-label">SOAR_TEST_DSN</label>
                                 <div class="col-sm-5">
-                                    <div class="switch switch-small">
+                                    <div>
                                         <input type="text" class="form-control" id="soar_test_dsn" key="soar_test_dsn"
                                                value="{{ config.soar_test_dsn }}"
                                                placeholder="SOAR测试实例：user:pwd@host:port/db" />
@@ -760,10 +760,10 @@
                                 <label for="mail"
                                        class="col-sm-4 control-label">MAIL</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="mail" key="mail" value="{{ config.mail }}"
-                                                   type="checkbox" /> 是否开启邮件通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启邮件通知
                                         </label>
                                         <button id='check_email' class='btn-sm btn-info'>测试连接</button>
                                     </div>
@@ -774,11 +774,11 @@
                                     <label for="mail_ssl"
                                            class="col-sm-4 control-label">MAIL_SSL</label>
                                     <div class="col-sm-8">
-                                        <div class="switch switch-small">
+                                        <div class="form-check form-switch">
                                             <label>
                                                 <input id="mail_ssl" key="mail_ssl"
                                                        value="{{ config.mail_ssl }}"
-                                                       type="checkbox" /> 是否使用SSL
+                                                       class="form-check-input" role="switch" type="checkbox" /> 是否使用SSL
                                             </label>
                                         </div>
                                     </div>
@@ -832,10 +832,10 @@
                                 <label for="ding"
                                        class="col-sm-4 control-label">DING</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="ding" key="ding" value="{{ config.ding }}"
-                                                   type="checkbox" /> 是否开启钉钉Webhook通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启钉钉Webhook通知
                                         </label>
                                     </div>
                                 </div>
@@ -844,11 +844,11 @@
                                 <label for="ding_to_person"
                                        class="col-sm-4 control-label">DING_TO_PERSON</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="ding_to_person" key="ding_to_person"
                                                    value="{{ config.ding_to_person }}"
-                                                   type="checkbox" /> 是否开启钉钉个人消息通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启钉钉个人消息通知
                                         </label>
                                     </div>
                                 </div>
@@ -921,11 +921,11 @@
                                 <label for="wx"
                                        class="col-sm-4 control-label">企业微信自建应用</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="wx" key="wx"
                                                    value="{{ config.wx }}"
-                                                   type="checkbox" /> 是否开启企业微信自建应用通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启企业微信自建应用通知
                                         </label>
                                     </div>
                                 </div>
@@ -976,11 +976,11 @@
                                 <label for="qywx_webhook"
                                        class="col-sm-4 control-label">企业微信群机器人</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="qywx_webhook" key="qywx_webhook"
                                                    value="{{ config.qywx_webhook }}"
-                                                   type="checkbox" /> 是否开启企业微信群机器人通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启企业微信群机器人通知
                                         </label>
                                     </div>
                                 </div>
@@ -989,11 +989,11 @@
                                 <label for="feishu_webhook"
                                        class="col-sm-4 control-label">飞书Webhook</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="feishu_webhook" key="feishu_webhook"
                                                    value="{{ config.feishu_webhook }}"
-                                                   type="checkbox" /> 是否开启飞书Webhook通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启飞书Webhook通知
                                         </label>
                                     </div>
                                 </div>
@@ -1002,11 +1002,11 @@
                                 <label for="feishu"
                                        class="col-sm-4 control-label">飞书</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="feishu" key="feishu"
                                                    value="{{ config.feishu }}"
-                                                   type="checkbox" /> 是否开启飞书通知
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启飞书通知
                                         </label>
                                     </div>
                                 </div>
@@ -1354,11 +1354,11 @@
                                 <label for="sign_up_enabled"
                                        class="col-sm-4 control-label">SIGN_UP_ENABLED</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="sign_up_enabled" key="sign_up_enabled"
                                                    value="{{ config.sign_up_enabled }}"
-                                                   type="checkbox" /> 是否开启注册功能
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启注册功能
                                         </label>
                                     </div>
                                 </div>
@@ -1367,11 +1367,11 @@
                                 <label for="watermark_enabled"
                                        class="col-sm-4 control-label">WATERMARK_ENABLED</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="watermark_enabled" key="watermark_enabled"
                                                    value="{{ config.watermark_enabled }}"
-                                                   type="checkbox" /> 是否开启水印功能
+                                                   class="form-check-input" role="switch" type="checkbox" /> 是否开启水印功能
                                         </label>
                                     </div>
                                 </div>
@@ -1380,11 +1380,11 @@
                                 <label for="enforce_2fa"
                                        class="col-sm-4 control-label">ENFORCE_2FA</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="enforce_2fa" key="enforce_2fa"
                                                    value="{{ config.enforce_2fa }}"
-                                                   type="checkbox" /> 登录是否强制使用2FA
+                                                   class="form-check-input" role="switch" type="checkbox" /> 登录是否强制使用2FA
                                         </label>
                                     </div>
                                 </div>
@@ -1393,11 +1393,11 @@
                                 <label for="announcement_content_enabled"
                                        class="col-sm-4 control-label">ANNOUNCEMENT_CONTENT_ENABLED</label>
                                 <div class="col-sm-8">
-                                    <div class="switch switch-small">
+                                    <div class="form-check form-switch">
                                         <label>
                                             <input id="announcement_content_enabled" key="announcement_content_enabled"
                                                    value="{{ config.announcement_content_enabled }}"
-                                                   type="checkbox"> 是否开启公告
+                                                   class="form-check-input" role="switch" type="checkbox"> 是否开启公告
                                         </label>
                                     </div>
                                 </div>
@@ -1469,8 +1469,6 @@
 
 {% block js %}
     {% load static %}
-    <link href="{% static 'bootstrap-switch/css/bootstrap-switch.min.css' %}" rel="stylesheet" type="text/css"/>
-    <script src="{% static 'bootstrap-switch/js/bootstrap-switch.min.js' %}"></script>
     <script>
 
         $(document).ready(function (){
@@ -1569,12 +1567,10 @@
                 $("#div-system-config").show();
                 $("#div-workflow").hide();
                 $("#div-workflow-config").hide();
+                // ST5：原生 checkbox 按 value 恢复选中态；trigger change 保留原
+                // bootstrapSwitch state 级联事件（联动区显隐 + val 同步）
                 $("#div-system-config").find('input[type="checkbox"]').each(function (i) {
-                    if ($(this).val() === 'true') {
-                        $(this).bootstrapSwitch('state', true);
-                    } else {
-                        $(this).bootstrapSwitch('state', false);
-                    }
+                    $(this).prop('checked', $(this).val() === 'true').trigger('change');
                 });
             } else if ($("#config").val() === '1') {
                 $("#div-system-config").hide();
@@ -1584,8 +1580,9 @@
             }
         });
 
-        // 系统设置checkbox事件
-        $('input[type="checkbox"]').on('switchChange.bootstrapSwitch', function (event, state) {
+        // 系统设置checkbox事件（ST5：switchChange.bootstrapSwitch → 原生 change，state 取 checked）
+        $('input[type="checkbox"]').on('change', function (event) {
+            let state = this.checked;
             let id = $(this).attr("id");
             if (state) {
                 $(this).val(true);

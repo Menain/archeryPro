@@ -24,7 +24,6 @@
     <link href="{% static 'bs5/bootstrap-table/bootstrap-table.min.css' %}" rel="stylesheet">
     <link href="{% static 'bs5/bootstrap-select/bootstrap-select.min.css' %}" rel="stylesheet">
     <link href="{% static 'font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
-    <link href="{% static 'bootstrap-switch/css/bootstrap-switch.min.css' %}" rel="stylesheet">
     <link href="{% static 'notice/css/notice.css' %}" rel="stylesheet">
     <link href="{% static 'dist/css/archery-compat.css' %}" rel="stylesheet">
     <style type="text/css">
@@ -93,7 +92,6 @@
 <script src="{% static 'bs5/bootstrap-table/bootstrap-table-zh-CN.min.js' %}"></script>
 <script src="{% static 'bs5/bootstrap-select/bootstrap-select.min.js' %}"></script>
 <script src="{% static 'bs5/bootstrap-select/i18n/defaults-zh_CN.min.js' %}"></script>
-<script src="{% static 'bootstrap-switch/js/bootstrap-switch.min.js' %}"></script>
 <script src="{% static 'sql-formatter/sql-formatter.min.js' %}"></script>
 <script src="{% static 'dist/js/formatter.js' %}"></script>
 <script src="{% static 'dist/js/utils.js' %}"></script>
@@ -319,14 +317,7 @@
     })
 
     $("#2fa").on('show.bs.modal',function() {
-        $('input[name="2fa"]').each(function (i) {
-            $(this).bootstrapSwitch({
-                onText: "启用",
-                offText: "禁用",
-                onColor: "success",
-                size: "small",
-            })
-        })
+        // ST5：bootstrap-switch 已替换为 BS5 原生 form-switch，无需插件初始化
         $.ajax({
             type: "post",
             url: "/api/v1/user/2fa/state/",
@@ -361,16 +352,15 @@
     $("#2fa").on('shown.bs.modal',function(){
         $("#state").val('initial');
         $('input[name="2fa"]').each(function (i) {
-            if ($(this).val() === 'true') {
-                $(this).bootstrapSwitch('state', true);
-            } else {
-                $(this).bootstrapSwitch('state', false);
-            }
+            // ST5：原生 checkbox 按 value 设置选中态（程序化设置不触发 change，#state=initial 守卫保留）
+            $(this).prop('checked', $(this).val() === 'true');
         });
         $("#state").val('')
     })
 
-    $('input[name="2fa"]').on('switchChange.bootstrapSwitch', function(event, state) {
+    // ST5：switchChange.bootstrapSwitch → 原生 change，state 取 this.checked
+    $('input[name="2fa"]').on('change', function(event) {
+        var state = this.checked;
         if ($("#state").val() !== 'initial') {
             $("#auth_type").val($(this).attr('auth_type'));
             $("#auth_type").trigger('change');

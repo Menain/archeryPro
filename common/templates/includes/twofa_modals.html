@@ -12,9 +12,10 @@
                 <div class="form-group">
                     <label for="totp-switch" class="col-sm-4 control-label">TOTP：</label>
                     <div class="col-sm-8">
-                        <div class="switch switch-small">
+                        <!-- ST5：bootstrap-switch → BS5 原生 form-switch -->
+                        <div class="form-check form-switch">
                             <label>
-                                <input id="totp-switch" name="2fa" auth_type="totp" type="checkbox">
+                                <input id="totp-switch" name="2fa" auth_type="totp" class="form-check-input" role="switch" type="checkbox">
                             </label>
                         </div>
                     </div>
@@ -22,9 +23,10 @@
                 <div class="form-group">
                     <label for="sms-switch" class="col-sm-4 control-label">短信：</label>
                     <div class="col-sm-8">
-                        <div class="switch switch-small">
+                        <!-- ST5：bootstrap-switch → BS5 原生 form-switch -->
+                        <div class="form-check form-switch">
                             <label>
-                                <input id="sms-switch" name="2fa" auth_type="sms" type="checkbox">
+                                <input id="sms-switch" name="2fa" auth_type="sms" class="form-check-input" role="switch" type="checkbox">
                             </label>
                         </div>
                     </div>

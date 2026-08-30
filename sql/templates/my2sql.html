@@ -167,14 +167,20 @@
 
 {% block js %}
     {% load static %}
-    <link href="{% static 'datetimepicker/css/bootstrap-datetimepicker.css' %}" rel="stylesheet" type="text/css"/>
-    <script src="{% static 'bs5/daterangepicker/moment.min.js' %}"></script>
-    <script src="{% static 'datetimepicker/js/bootstrap-datetimepicker.js' %}"></script>
-    <script src="{% static 'datetimepicker/js/bootstrap-datetimepicker.zh-CN.js' %}"></script>
+    <link href="{% static 'bs5/flatpickr/flatpickr.min.css' %}" rel="stylesheet" type="text/css"/>
+    <script src="{% static 'bs5/flatpickr/flatpickr.min.js' %}"></script>
+    <script src="{% static 'bs5/flatpickr/l10n/zh.js' %}"></script>
     <script src="{% static 'bs5/bootstrap-table/bootstrap-table-export.min.js' %}"></script>
     <script src="{% static 'bootstrap-table/js/tableExport.min.js' %}"></script>
     <script>
-        $(".form_datetime").datetimepicker({format: 'yyyy-mm-dd hh:ii:ss', language: 'zh-CN', autoclose: true});
+        // ST5：flatpickr 替换 bootstrap-datetimepicker（保留秒级格式 YYYY-MM-DD HH:mm:ss，值原样传后端）
+        flatpickr(".form_datetime", {
+            enableTime: true,
+            enableSeconds: true,
+            time_24hr: true,
+            dateFormat: "Y-m-d H:i:S",//原 format: yyyy-mm-dd hh:ii:ss
+            locale: "zh"
+        });
         var hasGeneratedMy2sqlRows = false;
 
         function getMy2sqlTableData() {

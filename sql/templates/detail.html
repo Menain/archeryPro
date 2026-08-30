@@ -369,29 +369,26 @@
 
 {% block js %}
     {% load static %}
-    <link href="{% static 'datetimepicker/css/bootstrap-datetimepicker.css' %}" rel="stylesheet" type="text/css"/>
+    <link href="{% static 'bs5/flatpickr/flatpickr.min.css' %}" rel="stylesheet" type="text/css"/>
     <link href="{% static 'bs5/daterangepicker/daterangepicker.css' %}" rel="stylesheet" type="text/css"/>
     <script src="{% static 'bs5/daterangepicker/moment.min.js' %}"></script>
-    <script src="{% static 'datetimepicker/js/bootstrap-datetimepicker.js' %}"></script>
-    <script src="{% static 'datetimepicker/js/bootstrap-datetimepicker.zh-CN.js' %}"></script>
+    <script src="{% static 'bs5/flatpickr/flatpickr.min.js' %}"></script>
+    <script src="{% static 'bs5/flatpickr/l10n/zh.js' %}"></script>
     <script src="{% static 'bs5/daterangepicker/daterangepicker.min.js' %}"></script>
     <script src="{% static 'bs5/bootstrap-table/bootstrap-table-export.min.js' %}"></script>
     <script src="{% static 'bootstrap-table/js/tableExport.min.js' %}"></script>
     <!--初始化时间控件 -->
     <script>
-        var date = new Date();
-        $("#datetimepicker").datetimepicker({
-            format: "yyyy-mm-dd hh:ii",
-            autoclose: true,
-            todayBtn: true,
-            pickerPosition: "bottom-left",
-            language: 'zh-CN',//中文，需要引用zh-CN.js包
-            startView: 1,//天视图
-            minView: 0,//分钟
-            startDate: date,
-            inline: true,
-            sideBySide: true,
-            minuteStep: 5,
+        // ST5：flatpickr 替换 bootstrap-datetimepicker
+        // 保留语义：分钟级时间选择、最早可选为当前时间、日历内联显示在弹窗内、提交格式 YYYY-MM-DD HH:mm
+        flatpickr("#run_date", {
+            enableTime: true,//时间选择（原 minView: 0 分钟级）
+            time_24hr: true,
+            minuteIncrement: 5,//原 minuteStep: 5
+            dateFormat: "Y-m-d H:i",//原 format: yyyy-mm-dd hh:ii，后端 strptime("%Y-%m-%d %H:%M")
+            minDate: new Date(),//原 startDate: date，不可选早于当前时间
+            locale: "zh",//中文，引用 l10n/zh.js
+            inline: true//原 inline: true，日历内联
         });
         $("#run_date_range").daterangepicker({
             timePicker: true,
