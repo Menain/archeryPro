@@ -1,56 +1,80 @@
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
+{# ST2：Tabler 顶栏（SB2 navbar 重写）。被 base.html 的 <header class="navbar"> 包裹。 #}
+<div class="container-xl">
+    <!-- 品牌 -->
+    <h1 class="navbar-brand navbar-brand-autodark">
+        <a href="/index/"><strong>Archery{{ custom_title_suffix }}</strong></a>
+    </h1>
+
+    <!-- 右侧操作区 -->
+    <div class="navbar-nav flex-row order-md-last">
+        <!-- 暗色切换（ST2 新增） -->
+        <div class="nav-item me-2">
+            <button id="theme-toggle" class="btn btn-icon" type="button" title="切换暗色模式" aria-label="切换暗色模式">
+                <i class="fa fa-moon-o" id="icon-moon"></i>
+                <i class="fa fa-sun-o d-none" id="icon-sun"></i>
             </button>
-            <a class="navbar-brand" href="/index/"><strong>Archery{{ custom_title_suffix }}</strong></a>
         </div>
 
-        <!-- /.navbar-header -->
-        <ul class="nav navbar-top-links navbar-right">
-            <li>
-                <a>你好，{{ user }}</a>
-            </li>
-            {% if todo > 0 %}
-                <li>
-                    <a href="/workflow/">
-                        <span class="fa fa-bell ">{{ todo }}</span>
-                    </a>
-                </li>
-            {% else %}
-                <li>
-                    <a href="/workflow/">
-                        <span class="fa fa-bell "></span>
-                    </a>
-                </li>
-            {% endif %}
-            <!-- /.dropdown -->
-            <li class="dropdown">
-                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                    <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
-                </a>
-                <ul class="dropdown-menu dropdown-user">
-                    {% if user.is_superuser %}
-                        <li>
-                            <a target="_blank" href="/api/debug?full=true"><i class="fa fa-info fa-fw"></i> 系统信息</a>
-                        </li>
-                        <li>
-                            <a target="_blank" href="/admin"><i class="fa fa-sitemap fa-fw"></i> 管理后台</a>
-                        </li>
-                    {% endif %}
-                    <li><a id="2fa-menu" href="javascript:;"><i class="fa fa-lock fa-fw"></i> 两步验证</a></li>
-                    <li><a href="/admin/password_change/"><i class="fa fa-user fa-fw"></i> 修改密码</a></li>
-                    <li><a href="/logout/"><i class="fa fa-gear fa-fw"></i> 退出</a></li>
-                </ul>
-                <!-- /.dropdown-user -->
-            </li>
-            <!-- /.dropdown -->
-            <li>
-                <a href="https://github.com/hhyo/Archery" target="_blank">
-                    <i class="fa fa-github fa-lg" aria-hidden="true"></i>
-                </a>
-            </li>
-        </ul>
-        <!-- /.navbar-top-links -->
+        <!-- 待办铃铛 -->
+        <div class="nav-item me-2 d-none d-md-flex">
+            <a class="nav-link px-0" href="/workflow/" title="待办工单">
+                <span class="fa fa-bell"></span>
+                {% if todo > 0 %}<span class="badge bg-red ms-1">{{ todo }}</span>{% endif %}
+            </a>
+        </div>
+
+        <!-- 用户下拉 -->
+        <div class="nav-item dropdown">
+            <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="用户菜单">
+                <span class="avatar avatar-sm">{{ user.username|slice:":1" }}</span>
+                <div class="d-none d-xl-block ps-2">
+                    <div>你好，{{ user }}</div>
+                </div>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                {% if user.is_superuser %}
+                    <a class="dropdown-item" target="_blank" href="/api/debug?full=true"><i class="fa fa-info fa-fw me-2"></i>系统信息</a>
+                    <a class="dropdown-item" target="_blank" href="/admin"><i class="fa fa-sitemap fa-fw me-2"></i>管理后台</a>
+                    <div class="dropdown-divider"></div>
+                {% endif %}
+                <a id="2fa-menu" class="dropdown-item" href="javascript:;"><i class="fa fa-lock fa-fw me-2"></i>两步验证</a>
+                <a class="dropdown-item" href="/admin/password_change/"><i class="fa fa-user fa-fw me-2"></i>修改密码</a>
+                <a class="dropdown-item" href="/logout/"><i class="fa fa-gear fa-fw me-2"></i>退出</a>
+            </div>
+        </div>
+
+        <!-- GitHub -->
+        <div class="nav-item ms-2 d-none d-md-flex">
+            <a class="nav-link px-0" href="https://github.com/hhyo/Archery" target="_blank" title="GitHub">
+                <i class="fa fa-github fa-lg" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ST2 暗色切换（原生 JS，不依赖 jQuery 加载时机；防 FOUC 已在 head 提前设 data-bs-theme）
+    (function () {
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            var moon = document.getElementById('icon-moon');
+            var sun = document.getElementById('icon-sun');
+            if (moon && sun) {
+                moon.classList.toggle('d-none', theme === 'dark');
+                sun.classList.toggle('d-none', theme !== 'dark');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            var current = document.documentElement.getAttribute('data-bs-theme') || 'light';
+            applyTheme(current);
+            var btn = document.getElementById('theme-toggle');
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    var now = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                    applyTheme(now);
+                    try { localStorage.setItem('archery-theme', now); } catch (e) {}
+                });
+            }
+        });
+    })();
+</script>

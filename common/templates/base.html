@@ -1,7 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html data-bs-theme="light">
 <head>
     {% load static %}
+    <script>
+        // 防 FOUC：渲染前读 localStorage 主题，避免暗色用户刷新闪白（ST2 暗色切换）
+        try {
+            var t = localStorage.getItem('archery-theme');
+            if (t === 'dark' || t === 'light') {
+                document.documentElement.setAttribute('data-bs-theme', t);
+            }
+        } catch (e) {}
+    </script>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +19,8 @@
     <title>{% block title %}Archery-SQL审核查询平台{{ custom_title_suffix }}{% endblock %}</title>
     <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}"/>
 
-    <!-- 引入 Bootstrap 5 + 组件（ST1 切 BS5.3.7；旧 BS3 vendor 留磁盘，回滚靠 git reset）-->
-    <link href="{% static 'bs5/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+    <!-- ST2：Tabler 1.4.0 自含 BS5.3.7 CSS（不再单独载 bootstrap.min.css，避免双载冲突）-->
+    <link href="{% static 'bs5/tabler/tabler.min.css' %}" rel="stylesheet">
     <link href="{% static 'bs5/bootstrap-table/bootstrap-table.min.css' %}" rel="stylesheet">
     <link href="{% static 'bs5/bootstrap-select/bootstrap-select.min.css' %}" rel="stylesheet">
     <link href="{% static 'font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
@@ -29,41 +38,57 @@
 </head>
 <body>
 
-<div id="wrapper">
+<div class="page">
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-default navbar-static-top" role="navigation" style="margin-bottom: 0">
-        {% include "includes/navbar.html" %}
-
+    <!-- ST2：Tabler 垂直侧栏（须为 page-wrapper 前置兄弟节点，靠 margin-left 让位）-->
+    <aside class="navbar navbar-vertical navbar-expand-lg">
         {% include "includes/sidebar.html" %}
-    </nav>
+    </aside>
 
-{% include "includes/twofa_modals.html" %}
+    <!-- ST2：Tabler 顶栏 -->
+    <header class="navbar navbar-expand-md d-print-none">
+        {% include "includes/navbar.html" %}
+    </header>
 
+    {% include "includes/twofa_modals.html" %}
 
     <!-- Page Content -->
-    <div id="page-wrapper">
-        <div class="clearfix">
-            <br>
-            {% if announcement_content_enabled %}
-            <div class="alert alert-info h4"  role="alert">{{announcement_content}}</div>
-            {% endif %}
-            {% block content %}
-            {% endblock content %}
-            <!--底部部分 -->
-            <footer class="text-center">
-                <hr>
-                <p><strong>&copy; Archery</strong>&nbsp;(v{{ archery_version }})</p>
-            </footer>
+    <div class="page-wrapper">
+        <div class="page-body">
+            <div class="container-xl">
+                <br>
+                {% if announcement_content_enabled %}
+                <div class="alert alert-info h4" role="alert">{{announcement_content}}</div>
+                {% endif %}
+                {% block content %}
+                {% endblock content %}
+            </div>
         </div>
+
+        <!--底部部分 -->
+        <footer class="footer footer-transparent d-print-none">
+            <div class="container-xl">
+                <div class="row text-center align-items-center">
+                    <div class="col">
+                        <strong>&copy; Archery</strong>&nbsp;(v{{ archery_version }})
+                    </div>
+                </div>
+            </div>
+        </footer>
     </div>
-    <!-- /#page-wrapper -->
+    <!-- /.page-wrapper -->
 
 </div>
 
 <script src="{% static 'bs5/jquery/jquery.min.js' %}"></script>
 <script src="{% static 'bs5/jquery/jquery-migrate.min.js' %}"></script>
-<script src="{% static 'bs5/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<!-- ST2：Tabler 1.4.0 自含 BS5.3.7 bundle JS（含 Popper）；不再单独载 bootstrap.bundle.min.js -->
+<script src="{% static 'bs5/tabler/tabler.min.js' %}"></script>
+<script>
+    // 关键：Tabler 把 bootstrap 挂在 window.tabler.bootstrap，补全局别名，
+    // 否则 archery-compat.js 的 $.fn.modal 等 shim 失效（2FA 的 .modal() 会崩）。
+    window.bootstrap = window.bootstrap || (window.tabler && window.tabler.bootstrap);
+</script>
 <script src="{% static 'bs5/bootstrap-table/bootstrap-table.min.js' %}"></script>
 <script src="{% static 'bs5/bootstrap-table/bootstrap-table-zh-CN.min.js' %}"></script>
 <script src="{% static 'bs5/bootstrap-select/bootstrap-select.min.js' %}"></script>

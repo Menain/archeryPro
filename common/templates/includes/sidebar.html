@@ -1,195 +1,148 @@
-        <div class="navbar-default sidebar" role="navigation">
-            <div class="sidebar-nav navbar-collapse">
-                <ul class="nav" id="side-menu">
-                    {% if perms.sql.menu_dashboard %}
-                        <li>
-                            <a href="/dashboard/"><i class="fa fa-dashboard fa-fw"></i> Dashboard</a>
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_sqlcheck %}
-                        <li>
-                            <a href="#"><i class="fa fa-check fa-fw"></i> SQL审核<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                {% if perms.sql.menu_sqlworkflow %}
-                                    <li>
-                                        <a href="/sqlworkflow/">SQL上线</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_sqlanalyze %}
-                                    <li>
-                                        <a href="/sqlanalyze/">SQL分析</a>
-                                    </li>
-                                {% endif %}
-                            </ul>
-                            <!-- /.nav-second-level -->
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_query %}
-                        <li>
-                            <a href="#"><i class="fa fa-search fa-fw"></i> SQL查询<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                {% if perms.sql.menu_sqlquery %}
-                                    <li>
-                                        <a href="/sqlquery/">在线查询</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_sqlexportworkflow %}
-                                    <li>
-                                        <a href="/sqlexportworkflow/">数据导出</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_data_dictionary %}
-                                    <li>
-                                        <a href="/data_dictionary/">数据字典</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_queryapplylist %}
-                                    <li>
-                                        <a href="/queryapplylist/">权限管理</a>
-                                    </li>
-                                {% endif %}
+{% comment %}ST2：Tabler 垂直侧栏（SB2 metisMenu 重写）。被 base.html 的 <aside class="navbar navbar-vertical"> 包裹。
+   保留全部 perms.sql.menu_* / audit_user 权限渲染（26 处），仅改外层结构为 Tabler dropdown；
+   三级菜单「系统管理 > 其他配置管理」按决策平铺为二级；fa-* 图标保留。{% endcomment %}
+<div class="container-fluid">
+    <!-- 移动端折叠按钮 + 品牌（<lg 显示）-->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="切换菜单">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <h1 class="navbar-brand navbar-brand-autodark d-lg-none ps-3">
+        <a href="/index/">Archery</a>
+    </h1>
 
-                            </ul>
-                            <!-- /.nav-second-level -->
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_sqloptimize %}
-                        <li>
-                            <a href="#"><i class="fa fa-wrench fa-fw"></i> SQL优化<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                {% if perms.sql.menu_sqladvisor %}
-                                    <li>
-                                        <a href="/sqladvisor/">优化工具</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_slowquery %}
-                                    <li>
-                                        <a href="/slowquery/">慢查日志</a>
-                                    </li>
-                                {% endif %}
-                            </ul>
-                            <!-- /.nav-second-level -->
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_instance %}
-                        <li>
-                            <a href="#"><i class="fa fa-database fa-fw"></i> 实例管理<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                {% if perms.sql.menu_instance_list %}
-                                    <li>
-                                        <a href="/instance/">实例列表</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_dbdiagnostic %}
-                                    <li>
-                                        <a href="/dbdiagnostic/">会话管理</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_database %}
-                                    <li>
-                                        <a href="/database/">数据库管理</a>
-                                    </li>
-                                {% endif %}
+    <!-- 侧栏菜单（Tabler dropdown 替代 metisMenu 折叠）-->
+    <div class="collapse navbar-collapse" id="sidebar-menu">
+        <ul class="navbar-nav pt-lg-3">
+            {% if perms.sql.menu_dashboard %}
+            <li class="nav-item">
+                <a class="nav-link" href="/dashboard/">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-dashboard fa-fw"></i></span>
+                    <span class="nav-link-title">Dashboard</span>
+                </a>
+            </li>
+            {% endif %}
 
-                                {% if perms.sql.menu_instance_account %}
-                                    <li>
-                                        <a href="/instanceaccount/">账号管理</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_param %}
-                                    <li>
-                                        <a href="/instanceparam/">参数配置</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_param_compare %}
-                                    <li>
-                                        <a href="/paramcompare/">参数对比</a>
-                                    </li>
-                                {% endif %}
-                            </ul>
-                            <!-- /.nav-second-level -->
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_tools %}
-                        <li>
-                            <a href="#"><i class="fa fa-plug fa-fw"></i> 工具插件<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                {% if perms.sql.menu_archive %}
-                                    <li>
-                                        <a href="/archive/">PTArchiver</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_my2sql %}
-                                    <li>
-                                        <a href="/my2sql/">My2SQL</a>
-                                    </li>
-                                {% endif %}
-                                {% if perms.sql.menu_schemasync %}
-                                    <li>
-                                        <a href="/schemasync/">SchemaSync</a>
-                                    </li>
-                                {% endif %}
-                            </ul>
-                            <!-- /.nav-second-level -->
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_system %}
-                        <li>
-                            <a href="#"><i class="fa fa-cogs fa-fw"></i> 系统管理<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                <li>
-                                    <a href="/config/">配置项管理</a>
-                                </li>
-                                <li>
-                                    <a href="/group/">资源组管理</a>
-                                </li>
-                                <li>
-                                    <a href="#">其他配置管理 <span class="fa arrow"></span></a>
-                                    <ul class="nav nav-third-level collapse">
-                                        <li>
-                                            <a target="_blank" href="/admin/sql/users/">用户管理</a>
-                                        </li>
-                                        <li>
-                                            <a target="_blank" href="/admin/auth/group/">权限组管理</a>
-                                        </li>
-                                        <li>
-                                            <a target="_blank" href="/admin/">全部后台数据</a>
-                                        </li>
-                                    </ul>
-                                    <!-- /.nav-third-level -->
-                                </li>
-                            </ul>
-                            <!-- /.nav-second-level -->
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.audit_user %}
-                        <li>
-                            <a href="#"><i class="fa fa-eye fa-fw"></i> 系统审计<span class="fa arrow"></span></a>
-                            <ul class="nav nav-second-level collapse">
-                                <li>
-                                    <a href="/audit/">通用审计</a>
-                                </li>
-                                <li>
-                                    <a href="/audit_sqlworkflow/">sql上线审计</a>
-                                </li>
-                                <li>
-                                    <a href="/audit_sqlquery/">查询审计</a>
-                                </li>
-                            </ul>
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_document %}
-                        <li>
-                            <a href="/dbaprinciples/"><i class="fa fa-sitemap fa-fw"></i> 相关文档</a>
-                        </li>
-                    {% endif %}
-                    {% if perms.sql.menu_openapi %}
-                        <li>
-                            <a href="/api/swagger/" target="_blank"><i class="fa fa-code-fork fa-fw"></i> OpenAPI</a>
-                        </li>
-                    {% endif %}
-                </ul>
-            </div>
-            <!-- /.sidebar-collapse -->
-        </div>
-        <!-- /.navbar-static-side -->
+            {% if perms.sql.menu_sqlcheck %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-sqlcheck" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-check fa-fw"></i></span>
+                    <span class="nav-link-title">SQL审核</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-sqlcheck">
+                    {% if perms.sql.menu_sqlworkflow %}<a class="dropdown-item" href="/sqlworkflow/">SQL上线</a>{% endif %}
+                    {% if perms.sql.menu_sqlanalyze %}<a class="dropdown-item" href="/sqlanalyze/">SQL分析</a>{% endif %}
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_query %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-query" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-search fa-fw"></i></span>
+                    <span class="nav-link-title">SQL查询</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-query">
+                    {% if perms.sql.menu_sqlquery %}<a class="dropdown-item" href="/sqlquery/">在线查询</a>{% endif %}
+                    {% if perms.sql.menu_sqlexportworkflow %}<a class="dropdown-item" href="/sqlexportworkflow/">数据导出</a>{% endif %}
+                    {% if perms.sql.menu_data_dictionary %}<a class="dropdown-item" href="/data_dictionary/">数据字典</a>{% endif %}
+                    {% if perms.sql.menu_queryapplylist %}<a class="dropdown-item" href="/queryapplylist/">权限管理</a>{% endif %}
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_sqloptimize %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-optimize" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-wrench fa-fw"></i></span>
+                    <span class="nav-link-title">SQL优化</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-optimize">
+                    {% if perms.sql.menu_sqladvisor %}<a class="dropdown-item" href="/sqladvisor/">优化工具</a>{% endif %}
+                    {% if perms.sql.menu_slowquery %}<a class="dropdown-item" href="/slowquery/">慢查日志</a>{% endif %}
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_instance %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-instance" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-database fa-fw"></i></span>
+                    <span class="nav-link-title">实例管理</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-instance">
+                    {% if perms.sql.menu_instance_list %}<a class="dropdown-item" href="/instance/">实例列表</a>{% endif %}
+                    {% if perms.sql.menu_dbdiagnostic %}<a class="dropdown-item" href="/dbdiagnostic/">会话管理</a>{% endif %}
+                    {% if perms.sql.menu_database %}<a class="dropdown-item" href="/database/">数据库管理</a>{% endif %}
+                    {% if perms.sql.menu_instance_account %}<a class="dropdown-item" href="/instanceaccount/">账号管理</a>{% endif %}
+                    {% if perms.sql.menu_param %}<a class="dropdown-item" href="/instanceparam/">参数配置</a>{% endif %}
+                    {% if perms.sql.menu_param_compare %}<a class="dropdown-item" href="/paramcompare/">参数对比</a>{% endif %}
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_tools %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-tools" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-plug fa-fw"></i></span>
+                    <span class="nav-link-title">工具插件</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-tools">
+                    {% if perms.sql.menu_archive %}<a class="dropdown-item" href="/archive/">PTArchiver</a>{% endif %}
+                    {% if perms.sql.menu_my2sql %}<a class="dropdown-item" href="/my2sql/">My2SQL</a>{% endif %}
+                    {% if perms.sql.menu_schemasync %}<a class="dropdown-item" href="/schemasync/">SchemaSync</a>{% endif %}
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_system %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-system" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-cogs fa-fw"></i></span>
+                    <span class="nav-link-title">系统管理</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-system">
+                    <a class="dropdown-item" href="/config/">配置项管理</a>
+                    <a class="dropdown-item" href="/group/">资源组管理</a>
+                    <div class="dropdown-divider"></div>
+                    {# 原「其他配置管理」三级按 ST2 决策平铺为二级（3 个均为新窗口打开的 Django admin 外链）#}
+                    <a class="dropdown-item" target="_blank" href="/admin/sql/users/">用户管理</a>
+                    <a class="dropdown-item" target="_blank" href="/admin/auth/group/">权限组管理</a>
+                    <a class="dropdown-item" target="_blank" href="/admin/">全部后台数据</a>
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.audit_user %}
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#navbar-audit" data-bs-toggle="dropdown" data-bs-auto-close="false" role="button" aria-expanded="false">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-eye fa-fw"></i></span>
+                    <span class="nav-link-title">系统审计</span>
+                </a>
+                <div class="dropdown-menu" id="navbar-audit">
+                    <a class="dropdown-item" href="/audit/">通用审计</a>
+                    <a class="dropdown-item" href="/audit_sqlworkflow/">sql上线审计</a>
+                    <a class="dropdown-item" href="/audit_sqlquery/">查询审计</a>
+                </div>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_document %}
+            <li class="nav-item">
+                <a class="nav-link" href="/dbaprinciples/">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-sitemap fa-fw"></i></span>
+                    <span class="nav-link-title">相关文档</span>
+                </a>
+            </li>
+            {% endif %}
+
+            {% if perms.sql.menu_openapi %}
+            <li class="nav-item">
+                <a class="nav-link" href="/api/swagger/" target="_blank">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="fa fa-code-fork fa-fw"></i></span>
+                    <span class="nav-link-title">OpenAPI</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+</div>
