@@ -8,16 +8,16 @@
     <!-- Nav tabs -->
     <ul id="nav-tabs" class="nav nav-tabs" role="tablist">
         <li id="process_tab" class="active">
-            <a href="#process" role="tab" data-toggle="tab">进程状态</a>
+            <a href="#process" role="tab" data-bs-toggle="tab">进程状态</a>
         </li>
         <li id="space_tab">
-            <a href="#space" role="tab" data-toggle="tab">Top表空间</a>
+            <a href="#space" role="tab" data-bs-toggle="tab">Top表空间</a>
         </li>
         <li id="trx_tab">
-            <a href="#trx" role="tab" data-toggle="tab">事务信息</a>
+            <a href="#trx" role="tab" data-bs-toggle="tab">事务信息</a>
         </li>
         <li id="trxandlocks_tab">
-            <a href="#trxandlocks" role="tab" data-toggle="tab">锁信息</a>
+            <a href="#trxandlocks" role="tab" data-bs-toggle="tab">锁信息</a>
         </li>
         <div class="form-inline pull-right">
             <div class="form-group ">
@@ -76,7 +76,7 @@
         <div class="modal-dialog">
             <div class="modal-content message_align">
                 <div class="modal-header ">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">×</span></button>
                     <h4 class="modal-title text-danger">确定要终止所选会话吗？</h4>
                 </div>
@@ -85,8 +85,8 @@
                     <b id="kill_sql"></b>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-info" data-dismiss="modal">取消</button>
-                    <button type="button" onclick="kill_session()" class="btn btn-danger" data-dismiss="modal">确定终止
+                    <button type="button" class="btn btn-info" data-bs-dismiss="modal">取消</button>
+                    <button type="button" onclick="kill_session()" class="btn btn-danger" data-bs-dismiss="modal">确定终止
                     </button>
                 </div>
             </div>

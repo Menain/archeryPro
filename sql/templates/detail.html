@@ -119,10 +119,10 @@
     <!-- Nav tabs -->
     <ul id="nav-tabs" class="nav nav-tabs" role="tablist">
         <li id="detail_tab" class="active">
-            <a href="#detail" role="tab" data-toggle="tab">工单详情</a>
+            <a href="#detail" role="tab" data-bs-toggle="tab">工单详情</a>
         </li>
         <li id="logs_tab">
-            <a href="#logs" role="tab" data-toggle="tab">工单日志</a>
+            <a href="#logs" role="tab" data-bs-toggle="tab">工单日志</a>
         </li>
     </ul>
     <!-- Tab panes -->
@@ -178,7 +178,7 @@
             {% csrf_token %}
             <input type="hidden" name="workflow_id" value="{{ workflow_detail.id }}">
             <input type="hidden" id="audit_remark" name="audit_remark" value="">
-            <input type="button" class="btn btn-info" data-toggle="modal" data-target="#Executabletime"
+            <input type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#Executabletime"
                    value="可执行时间变更"/>
         </form>
     {% endif %}
@@ -213,9 +213,9 @@
     <!--定时执行按钮-->
     {% if is_can_timingtask %}
         {% if workflow_detail.status == 'workflow_review_pass' %}
-            <input type="button" class="btn btn-info" data-toggle="modal" data-target="#cronComfirm" value="定时执行"/>
+            <input type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#cronComfirm" value="定时执行"/>
         {% elif workflow_detail.status == 'workflow_timingtask' %}
-            <input type="button" class="btn btn-info" data-toggle="modal" data-target="#cronComfirm" value="执行时间变更"/>
+            <input type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#cronComfirm" value="执行时间变更"/>
         {% endif %}
     {% endif %}
     <!--终止执行按钮-->
@@ -276,7 +276,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header ">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                                 aria-hidden="true">×</span></button>
                         <h4 class="modal-title text-danger">定时执行SQL</h4>
                     </div>
@@ -292,7 +292,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-info" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-info" data-bs-dismiss="modal">取消</button>
 
                         <input type="hidden" name="workflow_id" value="{{ workflow_detail.id }}">
                         <input type="button" id="btnAddsqlcronjob" class="btn btn-danger" value="确认提交"/>
@@ -314,7 +314,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content message_align">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">×</span></button>
                     <h4 class="modal-title text-danger">执行进度</h4>
                 </div>
@@ -336,7 +336,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header ">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                                 aria-hidden="true">×</span></button>
                         <h4 class="modal-title text-danger">修改可执行时间</h4>
                     </div>
@@ -354,7 +354,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-info" data-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-info" data-bs-dismiss="modal">取消</button>
 
                         <input type="hidden" name="workflow_id" value="{{ workflow_detail.id }}">
                         <input type="button" id="btnalterExecutabletime" class="btn btn-danger" value="确认提交"/>

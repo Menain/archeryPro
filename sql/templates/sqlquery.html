@@ -27,7 +27,7 @@
         <div class="modal-dialog modal-sm">
             <div class="modal-content message_align">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">×</span></button>
                     <h4 class="modal-title text-danger">收藏语句</h4>
                 </div>
@@ -37,7 +37,7 @@
                            placeholder="请输入语句别名"/>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-info" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-info" data-bs-dismiss="modal">取消</button>
                     <button type="button" id="btn-star" class="btn btn-danger" onclick="star()">收藏</button>
                 </div>
             </div>
@@ -69,7 +69,7 @@
                     </div>
                     <textarea id="generateDesc" class="form-control" style="display: none;width: 70%;" placeholder="AI 查询描述" rows=1></textarea>
                     <input id="btn-generatesql" type="button" class="btn btn-info" style="display: none" value="生成SQL"/>
-                    <button id="btn-openaiTooltip" type="button" class="btn" style="display: none" data-toggle="tooltip" title="仅此操作会与 AI 交互, 收集数据库类型、表结构以及输入框信息, 交给 AI 生成 SQL 并置于下面的语句框中" >
+                    <button id="btn-openaiTooltip" type="button" class="btn" style="display: none" data-bs-toggle="tooltip" title="仅此操作会与 AI 交互, 收集数据库类型、表结构以及输入框信息, 交给 AI 生成 SQL 并置于下面的语句框中" >
                         <span class="fa fa-question-circle" />
                     </button>
                 </div>
@@ -165,7 +165,7 @@
                     <!-- Nav tabs -->
                     <ul id="nav-tabs" class="nav nav-tabs" role="tablist">
                         <li class="active" id="sqllog_tab">
-                            <a href="#sql_log_result" role="tab" data-toggle="tab">查询历史</a>
+                            <a href="#sql_log_result" role="tab" data-bs-toggle="tab">查询历史</a>
                         </li>
                         <button class="btn btn-default btn-sm pull-right" onclick="tab_remove()">
                             <span class="glyphicon glyphicon-minus"></span>
@@ -246,7 +246,7 @@
                                 </div>
 
                                 <div id="zsetHelp" class="alert alert-info" style="display: none">
-                                    <button class="close" data-dismiss="alert">
+                                    <button class="close" data-bs-dismiss="alert">
                                         <i class="ace-icon fa fa-times"></i>
                                     </button>
                                     <i class="ace-icon fa fa-hand-o-right"> 帮助文档：</i></br>
@@ -360,11 +360,11 @@
                     field: '',
                     formatter: function (value, row, index) {
                         if (row.favorite) {
-                            var btn_favorite = "<button type=\"button\" class=\"btn btn-xs\" data-toggle=\"tooltip\" title=\"取消收藏\" onclick=\"unstar(" + row.id + ")" + "\"><span class=\"fa fa-star\"></span></button>\n";
+                            var btn_favorite = "<button type=\"button\" class=\"btn btn-xs\" data-bs-toggle=\"tooltip\" title=\"取消收藏\" onclick=\"unstar(" + row.id + ")" + "\"><span class=\"fa fa-star\"></span></button>\n";
                         } else {
-                            var btn_favorite = "<button type=\"button\" class=\"btn btn-xs\" data-toggle=\"modal\" data-target=\"#favorite\" onclick=\"star(" + row.id + ")" + "\"><span class=\"fa fa-star-o\"></span></button>\n";
+                            var btn_favorite = "<button type=\"button\" class=\"btn btn-xs\" data-bs-toggle=\"modal\" data-bs-target=\"#favorite\" onclick=\"star(" + row.id + ")" + "\"><span class=\"fa fa-star-o\"></span></button>\n";
                         }
-                        let btn_re_query = "<button type=\"button\" class=\"btn btn-xs\"  data-toggle=\"tooltip\" title=\"一键查询\" onclick=\"re_query(" + row.id + ")" + "\"><span class=\"fa fa-search\"></span></button>";
+                        let btn_re_query = "<button type=\"button\" class=\"btn btn-xs\"  data-bs-toggle=\"tooltip\" title=\"一键查询\" onclick=\"re_query(" + row.id + ")" + "\"><span class=\"fa fa-search\"></span></button>";
                         return btn_favorite + btn_re_query
                     }
 

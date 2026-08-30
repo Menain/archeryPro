@@ -23,7 +23,7 @@
             </div>
             <div class="form-group ">
                 <button id="btn-create-account" type="button" class="btn btn-default" disabled="disabled"
-                        data-toggle="modal" onclick="show_create_modal()">
+                        data-bs-toggle="modal" onclick="show_create_modal()">
                     <span class="glyphicon glyphicon-plus" aria-hidden="true"></span>
                     创建账号
                 </button>
@@ -41,7 +41,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">创建账号</h4>
                     <h6 style="color:red">注：新创建的账号无权限，需要使用授权功能授予相关权限</h6>
@@ -114,7 +114,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">取消</button>
                     <button type="button" class="btn btn-primary" onclick="create_account()">创建</button>
                 </div>
             </div>
@@ -125,7 +125,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">修改/录入账号 </h4>
                     <h6 style="color:red">注：此操作不会修改账号密码，仅将相关信息录入平台进行管理，如需修改密码请使用改密功能</h6>
@@ -178,7 +178,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">取消</button>
                     <button type="button" class="btn btn-primary" id="resetEditBtn">修改/录入</button>
                 </div>
             </div>
@@ -189,7 +189,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">授权变更
                         实例: <span id="modify-instance" style="color: red"></span>
@@ -942,7 +942,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">取消</button>
                     <button type="button" class="btn btn-primary" id="grantsBtn">执行
                     </button>
                 </div>
@@ -954,7 +954,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">修改密码
                         实例: <span id="reset-instance" style="color: red"></span>
@@ -985,7 +985,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">取消</button>
                     <button type="button" class="btn btn-danger" id="resetPwdBtn">修改</button>
                 </div>
             </div>
@@ -996,7 +996,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title"><span id="lock-title">锁定账号</span>
                         实例: <span id="lock-instance" style="color: red"></span>
@@ -1008,7 +1008,7 @@
                     </span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">取消</button>
                     <button type="button" class="btn btn-danger" id="lockBtn">确定</button>
                 </div>
             </div>
@@ -1019,7 +1019,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">删除账号
                         实例: <span id="delete-instance" style="color: red"></span>
@@ -1031,7 +1031,7 @@
                     </span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">取消</button>
                     <button type="button" class="btn btn-danger" id="deleteBtn">确定</button>
                 </div>
             </div>

@@ -12,8 +12,102 @@
   flex-wrap: wrap;
 }
 
-/* TODO ST3：在此扩充 BS3 旧类兼容
-   .panel -> card 映射、.form-group -> mb-3、.pull-left/right -> float、
-   .btn-default -> .btn-secondary、.col-xs-* -> .col-*、.input-group-addon -> .input-group-text 等
-   （过渡用，ST8 清理调用点后删减本文件）
+/* ============ ST3：BS3 旧类兼容（过渡兜底，ST8 收缩） ============
+   目的：旧 BS3 模板在 BS5/Tabler 下「样式不崩」，不追求像素级还原。
+   依据：Explore 旧类名盘点（频次见各规则注释）+ Bootstrap v4→v5 迁移指南。
+   取舍：零命中类（panel-title/help-block/radio-inline/has-*/well/page-header/
+         list-group/nav-stacked/col-*-offset/navbar-fixed-* 等）不写规则；
+         BS5 仍保留类（col-sm-/nav-tabs/badge/clearfix/breadcrumb/btn-sm）不兜底。
+   颜色用 BS5 标准值硬编码（暗色适配留 ST8；ST7/ST8 清理调用点后本段可删减）。
 */
+
+/* —— panel → card —— 89/86/83/61/4/2/1 处，panel-title/success/info/warning 盘点 0 命中 —— */
+.panel {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  word-wrap: break-word; background-color: #fff; background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, .175); border-radius: .375rem; margin-bottom: 1rem;
+}
+.panel-body { flex: 1 1 auto; padding: 1rem; }
+.panel-heading { padding: .5rem 1rem; margin-bottom: 0; color: inherit; background-color: rgba(0, 0, 0, .03); border-bottom: 1px solid rgba(0, 0, 0, .175); }
+.panel-footer { padding: .5rem 1rem; background-color: rgba(0, 0, 0, .03); border-top: 1px solid rgba(0, 0, 0, .175); }
+.panel-default > .panel-heading { color: #212529; background-color: rgba(0, 0, 0, .03); border-color: rgba(0, 0, 0, .175); }
+.panel-primary > .panel-heading { color: #fff; background-color: #0d6efd; border-color: #0d6efd; }
+.panel-danger > .panel-heading { color: #fff; background-color: #dc3545; border-color: #dc3545; }
+
+/* —— 表单 —— */
+/* form-group 361 处/34 文件（几乎每页）→ mb-3 等效下边距 */
+.form-group { margin-bottom: 1rem; }
+/* control-label 146 处/8 文件 → form-label 等效 */
+.control-label { display: inline-block; margin-bottom: .5rem; }
+/* form-inline 24 处/21 文件 → BS5 移除，复刻内联 flex 表单 */
+.form-inline { display: flex; flex-flow: row wrap; align-items: center; }
+.form-inline > * { margin-right: .5rem; }
+/* form-horizontal 18 处/8 文件 → BS3 栅格表单：control-label 右对齐 */
+.form-horizontal .control-label { text-align: right; }
+/* input-group-addon 5 处/4 文件 → input-group-text 等效 */
+.input-group-addon {
+  display: inline-flex; align-items: center; padding: .375rem .75rem;
+  font-size: 1rem; font-weight: 400; line-height: 1.5; color: #212529;
+  text-align: center; white-space: nowrap; background-color: #e9ecef;
+  border: 1px solid #ced4da; border-radius: .375rem;
+}
+/* form-control-static 10 处/1 文件（archivedetail）→ BS5 静态文本 */
+.form-control-static {
+  display: block; width: 100%; padding-top: calc(.375rem + 1px);
+  padding-bottom: calc(.375rem + 1px); margin-bottom: 0; line-height: 1.5; color: #212529;
+}
+
+/* —— 按钮 —— */
+/* btn-default 45 处/22 文件 → btn-secondary 外观 */
+.btn-default { color: #fff; background-color: #6c757d; border-color: #6c757d; }
+.btn-default:hover { color: #fff; background-color: #5c636a; border-color: #565e64; }
+/* btn-xs 33 处/15 文件 → BS5 移除 xs（仅 sm 最小），复刻 BS3 btn-xs 尺寸 */
+.btn-xs { padding: .125rem .25rem; font-size: .75rem; line-height: 1.5; border-radius: .2rem; }
+/* btn-block 8 处/3 文件 → BS5 用 d-grid/w-100，兜底 */
+.btn-block { display: block; width: 100%; }
+
+/* —— 浮动 —— pull-left 14 处/11 文件，pull-right 9 处/5 文件 → BS5 float-start/end —— */
+.pull-left { float: left; }
+.pull-right { float: right; }
+
+/* —— 栅格 col-xs- 8 处/1 文件（dashboard）→ BS5 移除 col-xs-，补 grid 列宽 —— */
+[class*="col-xs-"] { position: relative; flex: 0 0 auto; width: 100%; padding-right: .75rem; padding-left: .75rem; }
+.col-xs-1 { width: 8.333333%; } .col-xs-2 { width: 16.666667%; } .col-xs-3 { width: 25%; }
+.col-xs-4 { width: 33.333333%; } .col-xs-5 { width: 41.666667%; } .col-xs-6 { width: 50%; }
+.col-xs-7 { width: 58.333333%; } .col-xs-8 { width: 66.666667%; } .col-xs-9 { width: 75%; }
+.col-xs-10 { width: 83.333333%; } .col-xs-11 { width: 91.666667%; } .col-xs-12 { width: 100%; }
+
+/* —— label（BS3 inline 彩色标签）→ badge 外观 ——
+   24 处（formatter.js 16 + 模板 8）；ST4 改 formatter.js 生成 .badge .text-bg-*，本规则过渡兜底。
+   注：.label 类选择器不触及 <label> 元素，不影响 BS5 form-label。 */
+.label {
+  display: inline-block; padding: .35em .65em; font-size: .75em; font-weight: 700;
+  line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline;
+  border-radius: .375rem;
+}
+.label:empty { display: none; }
+.label-default { color: #fff; background-color: #6c757d; }
+.label-primary { color: #fff; background-color: #0d6efd; }
+.label-success { color: #fff; background-color: #198754; }
+.label-info { color: #000; background-color: #0dcaf0; }
+.label-warning { color: #000; background-color: #ffc107; }
+.label-danger { color: #fff; background-color: #dc3545; }
+
+/* —— glyphicon 21 处/17 文件 → BS5/Tabler 不含 halflings 字体；防布局崩（空图标），ST5/ST8 换 fa- —— */
+.glyphicon { position: relative; top: 1px; display: inline-block; width: 1em; height: 1em; line-height: 1; }
+
+/* —— caret 7 处/7 文件 → BS5 dropdown caret 用 .dropdown-toggle::after，.caret 单独用兜底三角 —— */
+.caret {
+  display: inline-block; width: 0; height: 0; margin-left: .255em; vertical-align: middle;
+  border-top: .3em solid; border-right: .3em solid transparent; border-bottom: 0;
+  border-left: .3em solid transparent;
+}
+
+/* —— divider 2 处（navbar/sidebar）→ dropdown-divider —— */
+.divider { height: 0; margin: .5rem 0; overflow: hidden; border-top: 1px solid rgba(0, 0, 0, .15); }
+
+/* —— sr-only 1 处（data_dictionary）→ BS5 移除，复刻 visually-hidden —— */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
