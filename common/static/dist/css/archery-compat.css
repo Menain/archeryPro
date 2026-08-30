@@ -1,0 +1,19 @@
+/*!
+ * archery-compat.css — BS3→BS5 迁移兼容层（Release 1 · ST1 骨架）
+ *
+ * 用途：BS5 基础设施下兜底旧 BS3 类名/组件样式，让旧页面「样式乱但不崩」。
+ * 归属：ST1 建骨架；ST3 扩充 BS3 旧类兼容（panel→card / form-group / pull-* /
+ *       btn-default / col-xs-* / input-group-addon 等）；ST8 收缩（迁移完成后删减）。
+ * 回滚：旧 BS3 vendor 留磁盘，git reset 即可回 BS3。
+ */
+
+/* ST0 PoC 实测：Tabler×bsTable 唯一冲突——页码条溢出卡片产生横向滚动，允许换行修复 */
+.bootstrap-table .fixed-table-pagination ul.pagination {
+  flex-wrap: wrap;
+}
+
+/* TODO ST3：在此扩充 BS3 旧类兼容
+   .panel -> card 映射、.form-group -> mb-3、.pull-left/right -> float、
+   .btn-default -> .btn-secondary、.col-xs-* -> .col-*、.input-group-addon -> .input-group-text 等
+   （过渡用，ST8 清理调用点后删减本文件）
+*/
