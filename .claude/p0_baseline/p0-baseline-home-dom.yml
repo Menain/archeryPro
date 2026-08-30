@@ -1,0 +1,151 @@
+- generic [ref=f4e2]:
+  - navigation [ref=f4e3]:
+    - link [ref=f4e5] [cursor=pointer]:
+      - /url: /index/
+      - strong [ref=f4e6]: Archery
+    - list [ref=f4e7]:
+      - listitem [ref=f4e8]:
+        - generic [ref=f4e9]: 你好，admin
+      - listitem [ref=f4e10]:
+        - link "" [ref=f4e11] [cursor=pointer]:
+          - /url: /workflow/
+      - listitem [ref=f4e13]:
+        - link " " [ref=f4e14] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=f4e15]: 
+          - generic [ref=f4e16]: 
+        - text:     
+      - listitem [ref=f4e17]:
+        - link [ref=f4e18] [cursor=pointer]:
+          - /url: https://github.com/hhyo/Archery
+          - generic [ref=f4e19]: 
+    - navigation [ref=f4e20]:
+      - list [ref=f4e22]:
+        - listitem [ref=f4e23]:
+          - link " Dashboard" [ref=f4e24] [cursor=pointer]:
+            - /url: /dashboard/
+            - generic [ref=f4e25]: 
+            - text: Dashboard
+        - listitem [ref=f4e26]:
+          - link " SQL审核 " [ref=f4e27] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e28]: 
+            - text: SQL审核
+            - generic [ref=f4e29]: 
+          - list [ref=f4e30]:
+            - listitem [ref=f4e31]:
+              - link "SQL上线" [ref=f4e32] [cursor=pointer]:
+                - /url: /sqlworkflow/
+            - listitem [ref=f4e33]:
+              - link "SQL分析" [ref=f4e34] [cursor=pointer]:
+                - /url: /sqlanalyze/
+        - listitem [ref=f4e35]:
+          - link " SQL查询 " [ref=f4e36] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e37]: 
+            - text: SQL查询
+            - generic [ref=f4e38]: 
+        - listitem [ref=f4e39]:
+          - link " SQL优化 " [ref=f4e40] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e41]: 
+            - text: SQL优化
+            - generic [ref=f4e42]: 
+        - listitem [ref=f4e43]:
+          - link " 实例管理 " [ref=f4e44] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e45]: 
+            - text: 实例管理
+            - generic [ref=f4e46]: 
+        - listitem [ref=f4e47]:
+          - link " 工具插件 " [ref=f4e48] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e49]: 
+            - text: 工具插件
+            - generic [ref=f4e50]: 
+        - listitem [ref=f4e51]:
+          - link " 系统管理 " [ref=f4e52] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e53]: 
+            - text: 系统管理
+            - generic [ref=f4e54]: 
+          - text: 
+        - listitem [ref=f4e55]:
+          - link " 系统审计 " [ref=f4e56] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f4e57]: 
+            - text: 系统审计
+            - generic [ref=f4e58]: 
+        - listitem [ref=f4e59]:
+          - link " 相关文档" [ref=f4e60] [cursor=pointer]:
+            - /url: /dbaprinciples/
+            - generic [ref=f4e61]: 
+            - text: 相关文档
+        - listitem [ref=f4e62]:
+          - link " OpenAPI" [ref=f4e63] [cursor=pointer]:
+            - /url: /api/swagger/
+            - generic [ref=f4e64]: 
+            - text: OpenAPI
+  - generic [ref=f4e66]:
+    - generic [ref=f4e68]:
+      - generic:
+        - generic [ref=f4e70]:
+          - generic [ref=f4e72]:
+            - combobox [ref=f4e73]:
+              - option "状态" [selected]
+              - option "已正常结束"
+              - option "人工终止流程"
+              - option "等待审核人审核"
+              - option "审核通过"
+              - option "定时执行"
+              - option "排队中"
+              - option "执行中"
+              - option "自动审核不通过"
+              - option "执行有异常"
+            - button "状态" [ref=f4e74] [cursor=pointer]
+          - generic [ref=f4e80]:
+            - combobox [ref=f4e81]:
+              - option "实例" [selected]
+            - button "实例" [ref=f4e82] [cursor=pointer]
+          - generic [ref=f4e88]:
+            - combobox [ref=f4e89]:
+              - option "组" [selected]
+            - button "组" [ref=f4e90] [cursor=pointer]
+          - generic [ref=f4e96] [cursor=pointer]:
+            - generic [ref=f4e97]: 
+            - text: 2026-08-01 - 2026-08-30
+            - generic [ref=f4e98]: 
+          - button "提交SQL" [ref=f4e100] [cursor=pointer]:
+            - generic [ref=f4e101]: +
+            - text: 提交SQL
+        - generic [ref=f4e102]:
+          - button "刷新" [ref=f4e103] [cursor=pointer]:
+            - generic [ref=f4e104]: 
+          - button "显示卡片视图" [ref=f4e105] [cursor=pointer]:
+            - generic [ref=f4e106]: 
+          - button "列" [ref=f4e108] [cursor=pointer]:
+            - generic [ref=f4e109]: 
+          - button "导出数据" [ref=f4e112] [cursor=pointer]:
+            - generic [ref=f4e113]: 
+        - searchbox "搜索" [ref=f4e116]
+      - table [ref=f4e119]:
+        - rowgroup [ref=f4e120]:
+          - row [ref=f4e121]:
+            - columnheader "工单名称" [ref=f4e122]
+            - columnheader "类型" [ref=f4e124]
+            - columnheader "发起人" [ref=f4e126]
+            - columnheader "工单状态" [ref=f4e128]
+            - columnheader "备份" [ref=f4e130]
+            - columnheader "发起时间" [ref=f4e132]
+            - columnheader "目标实例" [ref=f4e134]
+            - columnheader "数据库" [ref=f4e136]
+            - columnheader "组" [ref=f4e138]
+            - columnheader "操作" [ref=f4e140]
+        - rowgroup [ref=f4e142]:
+          - row [ref=f4e143]:
+            - cell "没有找到匹配的记录" [ref=f4e144]
+    - contentinfo [ref=f4e146]:
+      - separator [ref=f4e147]
+      - paragraph [ref=f4e148]:
+        - strong [ref=f4e149]: © Archery
+        - text: (v1.14.0)

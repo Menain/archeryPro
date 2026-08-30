@@ -1,0 +1,56 @@
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/index/"><strong>Archery{{ custom_title_suffix }}</strong></a>
+        </div>
+
+        <!-- /.navbar-header -->
+        <ul class="nav navbar-top-links navbar-right">
+            <li>
+                <a>你好，{{ user }}</a>
+            </li>
+            {% if todo > 0 %}
+                <li>
+                    <a href="/workflow/">
+                        <span class="fa fa-bell ">{{ todo }}</span>
+                    </a>
+                </li>
+            {% else %}
+                <li>
+                    <a href="/workflow/">
+                        <span class="fa fa-bell "></span>
+                    </a>
+                </li>
+            {% endif %}
+            <!-- /.dropdown -->
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    <i class="fa fa-user fa-fw"></i> <i class="fa fa-caret-down"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-user">
+                    {% if user.is_superuser %}
+                        <li>
+                            <a target="_blank" href="/api/debug?full=true"><i class="fa fa-info fa-fw"></i> 系统信息</a>
+                        </li>
+                        <li>
+                            <a target="_blank" href="/admin"><i class="fa fa-sitemap fa-fw"></i> 管理后台</a>
+                        </li>
+                    {% endif %}
+                    <li><a id="2fa-menu" href="javascript:;"><i class="fa fa-lock fa-fw"></i> 两步验证</a></li>
+                    <li><a href="/admin/password_change/"><i class="fa fa-user fa-fw"></i> 修改密码</a></li>
+                    <li><a href="/logout/"><i class="fa fa-gear fa-fw"></i> 退出</a></li>
+                </ul>
+                <!-- /.dropdown-user -->
+            </li>
+            <!-- /.dropdown -->
+            <li>
+                <a href="https://github.com/hhyo/Archery" target="_blank">
+                    <i class="fa fa-github fa-lg" aria-hidden="true"></i>
+                </a>
+            </li>
+        </ul>
+        <!-- /.navbar-top-links -->
