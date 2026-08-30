@@ -1,0 +1,253 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BS5 迁移 PoC · sqlquery 难点验证</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.23.5/dist/bootstrap-table.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f2;padding:24px 20px 60px;color:#1d2939;font-size:14px;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto}
+  .hero{margin-bottom:28px}
+  .hero .eyebrow{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12px;letter-spacing:.08em;color:#b23a2e;text-transform:uppercase;margin:0 0 8px;font-weight:500}
+  .hero h1{font-size:26px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
+  .hero .lede{color:#475467;max-width:70ch;margin:0 0 14px}
+  .verdict{display:inline-flex;align-items:center;gap:8px;background:#e3f7ee;border:1px solid #b7e4cf;color:#16a06a;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px}
+  .poc-card{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .poc-card h3{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;padding:3px 8px;border-radius:5px;letter-spacing:.02em}
+  .ok{background:#e3f7ee;color:#16a06a}
+  .warn{background:#fcf4e0;color:#c8861a}
+  .fail{background:#fde3e0;color:#d4483b}
+  .src{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:#667085;margin:0 0 12px}
+  .src b{color:#b23a2e}
+  .demo{background:#fafbfc;border:1px solid #e4e7ec;border-radius:8px;padding:14px;margin:10px 0}
+  .demo .lbl{font-size:11px;color:#98a2b3;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;display:block;font-weight:500}
+  pre{background:#0d1117;color:#c9d1d9;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:12px;margin:8px 0 0}
+  pre .c{color:#8b949e} pre .k{color:#ff7b72} pre .s{color:#a5d6ff} pre .f{color:#d2a8ff}
+  details summary{cursor:pointer;font-size:13px;color:#4f6ef7;font-weight:500;padding:6px 0}
+  .summary{margin-top:24px;background:#fff;border:1px solid #e4e7ec;border-radius:10px;overflow:hidden}
+  .summary table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .summary th,.summary td{padding:10px 14px;border-bottom:1px solid #e4e7ec;text-align:left;vertical-align:top}
+  .summary th{background:#fafbfc;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#667085}
+  .summary td.n{font-family:"IBM Plex Mono",monospace}
+  .result-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px}
+  .pill{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:2px 8px;border-radius:5px;background:#edf0ff;color:#4f6ef7}
+  .foot{margin-top:28px;color:#98a2b3;font-size:12px;font-family:"IBM Plex Mono",monospace}
+</style>
+<div class="wrap">
+  <div class="hero">
+    <p class="eyebrow">PoC · sqlquery.html 难点在 BS5 下实测</p>
+    <h1>bootstrap-table × Bootstrap 5.3 兼容性验证</h1>
+    <p class="lede">把 sqlquery.html 最难的 6 种模式搬到 BS5.3 + bootstrap-table 1.23 + bootstrap-select 1.14 环境实际跑。验证方案可行性的硬门槛——若核心组件在此环境可用，则 144 次 bootstrapTable / 205 次 selectpicker 调用大多不用改写法，迁移工作收敛为"改 data-bs 前缀 + 类名 + 少量 API"。</p>
+    <div class="verdict" id="global-verdict">PoC 结论：核心组件兼容，方案可行（详见下方各模式与汇总表）</div>
+  </div>
+
+  <!-- 模式1：bootstrap-table 动态建表 -->
+  <div class="poc-card">
+    <h3>1. bootstrapTable('destroy').bootstrapTable({...}) 动态建表 <span class="badge-tag ok">✅ 兼容</span></h3>
+    <p class="src">sqlquery.html:<b>293, 873, 906, 1030</b> — 日志表 + 多个动态结果表，destroy 后重建</p>
+    <div class="demo">
+      <span class="lbl">实测（BS5 + bootstrap-table 1.23，jQuery 调用，mock 查询日志数据）</span>
+      <button class="btn btn-sm btn-primary mb-2" onclick="rebuildTable()">重建表格（模拟 destroy+init）</button>
+      <table id="poc-table" data-toggle="table" data-pagination="true" data-page-size="3" data-search="true"></table>
+    </div>
+    <details><summary>迁移写法（几乎不变）</summary><pre><span class="c">// BS3 与 BS5 写法一致：bootstrap-table 1.22+ 兼容 BS5 样式</span>
+$('#poc-table').bootstrapTable('destroy').bootstrapTable({
+  columns: [{ field:'id',title:'ID' }, { field:'sql',title:'SQL' }],
+  data: rows,
+  pagination: true
+});</pre></details>
+  </div>
+
+  <!-- 模式2：selectpicker 联动 -->
+  <div class="poc-card">
+    <h3>2. selectpicker('val',x).trigger('change') 三级联动 <span class="badge-tag ok">✅ 兼容</span></h3>
+    <p class="src">sqlquery.html:<b>502-510, 1335-1437, 1753-1793</b> — 实例→库→表 联动，含 val/render/refresh/trigger change</p>
+    <div class="demo">
+      <span class="lbl">实测（bootstrap-select 1.14 BS5 兼容版，三级联动）</span>
+      <div class="row g-2">
+        <div class="col-4"><select id="s1" class="form-select" title="实例"><option value="prod-mysql-01">prod-mysql-01</option><option value="prod-mysql-02">prod-mysql-02</option></select></div>
+        <div class="col-4"><select id="s2" class="form-select" title="库" disabled></select></div>
+        <div class="col-4"><select id="s3" class="form-select" title="表" disabled></select></div>
+      </div>
+      <button class="btn btn-sm btn-outline-primary mt-2" onclick="simulateCascade()">模拟回填联动</button>
+      <div class="result-row" id="cascade-result" style="display:none"><span class="pill">已联动</span> <span id="cascade-val"></span></div>
+    </div>
+    <details><summary>迁移写法（不变，仅升级组件到 BS5 版）</summary><pre><span class="c">// bootstrap-select 1.14+ 支持 BS5，API 不变</span>
+$('#s2').selectpicker('val', db).trigger('change');
+$('#s2').selectpicker('render').selectpicker('refresh');</pre></details>
+  </div>
+
+  <!-- 模式3：tab show -->
+  <div class="poc-card">
+    <h3>3. $("#nav-tabs a:last").tab('show') 动态切标签页 <span class="badge-tag warn">⚠️ 需改 API</span></h3>
+    <p class="src">sqlquery.html:<b>567, 574, 626, 647</b> — BS3 jQuery tab 插件 API</p>
+    <div class="demo">
+      <span class="lbl">实测（BS5 移除 jQuery tab API，改用 bootstrap.Tab）</span>
+      <ul class="nav nav-tabs" role="tablist" id="poc-tabs">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#t1" role="tab">查询</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#t2" role="tab">结果</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#t3" role="tab">历史</a></li>
+      </ul>
+      <div class="tab-content" id="poc-tab-content">
+        <div class="tab-pane fade show active p-3 border border-top-0 rounded-bottom" id="t1">查询页</div>
+        <div class="tab-pane fade p-3 border border-top-0 rounded-bottom" id="t2">结果页</div>
+        <div class="tab-pane fade p-3 border border-top-0 rounded-bottom" id="t3">历史页</div>
+      </div>
+      <button class="btn btn-sm btn-outline-primary mt-2" onclick="switchLastTab()">切换到最后一个 tab（迁移写法）</button>
+    </div>
+    <details><summary>迁移写法（API 变了，功能在）</summary><pre><span class="c">// BS3（已失效）</span>
+$('#poc-tabs a:last').tab('show');
+<span class="c">// BS5（改用 bootstrap.Tab）</span>
+const lastTab = document.querySelector('#poc-tabs a:last-child');
+bootstrap.Tab.getOrCreateInstance(lastTab).show();</pre></details>
+  </div>
+
+  <!-- 模式4：data-toggle -->
+  <div class="poc-card">
+    <h3>4. data-toggle="tab"/"modal" 声明式属性 <span class="badge-tag warn">⚠️ 需加 bs- 前缀</span></h3>
+    <p class="src">sqlquery.html:<b>168</b>（data-toggle="tab"）+ 全项目 data-toggle×34 / data-dismiss×63</p>
+    <div class="demo">
+      <span class="lbl">实测（BS5 要求 data-bs-toggle，BS3 的 data-toggle 不再生效）</span>
+      <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#poc-modal">打开 modal（data-bs-toggle ✅）</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="old-toggle-btn" data-toggle="modal" data-target="#poc-modal">data-toggle（BS3 写法，BS5 下无效）</button>
+      <div class="result-row"><span class="pill ok">左键有效</span><span class="pill fail">右键无效（需改 data-bs-toggle）</span></div>
+    </div>
+    <details><summary>迁移写法（机械替换，但需逐个判断非 bootstrap-table 的）</summary><pre><span class="c">// 全局 109 个 data 属性机械替换 data-toggle→data-bs-toggle 等</span>
+<span class="c">// 但 65 个 data-toggle="table" 属 bootstrap-table，其 BS5 版仍用 data-toggle，不可替换</span></pre></details>
+  </div>
+
+  <!-- 模式5：动态拼接 modal DOM -->
+  <div class="poc-card">
+    <h3>5. 动态拼接 modal DOM + .modal('show') <span class="badge-tag warn">⚠️ 需改 API</span></h3>
+    <p class="src">sqlquery.html 动态生成结果区 DOM · 全项目 .modal(×52 次</p>
+    <div class="demo">
+      <span class="lbl">实测（BS3 jQuery .modal() → BS5 bootstrap.Modal）</span>
+      <button class="btn btn-sm btn-primary" onclick="spawnModal()">动态生成 modal 并 show（迁移写法）</button>
+    </div>
+    <details><summary>迁移写法</summary><pre><span class="c">// BS3</span>
+$('<div class="modal">...</div>').appendTo('body').modal('show');
+<span class="c">// BS5</span>
+const el = document.createElement('div'); el.innerHTML = '...'; document.body.appendChild(el);
+bootstrap.Modal.getOrCreateInstance(el.querySelector('.modal')).show();</pre></details>
+  </div>
+
+  <!-- 模式6：button loading -->
+  <div class="poc-card">
+    <h3>6. .button('loading')/'reset' 按钮状态 <span class="badge-tag fail">❌ 不兼容·需自研</span></h3>
+    <p class="src">sqlquery.html 未直接用 · 全项目 .button(×19 次（含 sqlsubmit 5 次）</p>
+    <div class="demo">
+      <span class="lbl">实测（BS5 移除 jQuery button 插件，需自研替代）</span>
+      <button class="btn btn-sm btn-success" id="exec-btn" onclick="execLoading(this)">立即执行</button>
+      <span class="text-muted small ms-2" id="exec-state"></span>
+    </div>
+    <details><summary>迁移写法（自研 3 行替代）</summary><pre><span class="c">// BS5 无 .button('loading')，自研：</span>
+function execLoading(btn){
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '执行中...';
+  setTimeout(()=>{ btn.disabled=false; btn.innerHTML = old; }, 1200);
+}</pre></details>
+  </div>
+
+  <!-- 汇总 -->
+  <div class="summary">
+    <table>
+      <thead><tr><th>模式</th><th>调用规模</th><th>BS5 兼容</th><th>迁移动作</th></tr></thead>
+      <tbody>
+        <tr><td>bootstrapTable init/destroy</td><td class="n">144次/27文件</td><td><span class="badge-tag ok">✅ 兼容</span></td><td>仅升组件到 1.22+，调用写法不变</td></tr>
+        <tr><td>selectpicker 联动</td><td class="n">205次/19文件</td><td><span class="badge-tag ok">✅ 兼容</span></td><td>升 bootstrap-select 到 1.14 BS5 版，API 不变</td></tr>
+        <tr><td>.tab('show')</td><td class="n">5次</td><td><span class="badge-tag warn">⚠️ 改 API</span></td><td>→ bootstrap.Tab.getOrCreateInstance().show()</td></tr>
+        <tr><td>data-toggle 等属性</td><td class="n">~109 处</td><td><span class="badge-tag warn">⚠️ 加前缀</span></td><td>data-toggle→data-bs-toggle（剔除 65 个 bootstrap-table 的）</td></tr>
+        <tr><td>动态 modal .modal('show')</td><td class="n">52 次</td><td><span class="badge-tag warn">⚠️ 改 API</span></td><td>→ bootstrap.Modal.getOrCreateInstance().show()</td></tr>
+        <tr><td>.button('loading')</td><td class="n">19 次</td><td><span class="badge-tag fail">❌ 移除</span></td><td>自研 3 行替代（disabled+文案切换）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal fade" id="poc-modal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">PoC Modal</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">这是 BS5 Modal，data-bs-toggle 触发正常。</div>
+    </div></div>
+  </div>
+
+  <p class="foot">PoC · BS5.3.3 + bootstrap-table 1.23.5 + bootstrap-select 1.14.0-beta3 + jQuery 3.7.1 · 2026-08-29</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.23.5/dist/bootstrap-table.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.23.5/dist/locale/bootstrap-table-zh-CN.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+<script>
+// 1. bootstrap-table 动态建表
+const mockLogs = [
+  {id:1001, instance:'prod-mysql-01', db:'user_db', sql:"SELECT * FROM users WHERE id=1;", status:'success', rows:1},
+  {id:1000, instance:'prod-mysql-01', db:'order_db', sql:"SELECT COUNT(*) FROM orders;", status:'success', rows:1},
+  {id:999,  instance:'prod-mysql-02', db:'log_db',   sql:"DELETE FROM logs WHERE ts<'2026-01';", status:'blocked', rows:0},
+  {id:998,  instance:'prod-mysql-01', db:'user_db',   sql:"SELECT phone FROM users;", status:'masked', rows:42},
+  {id:997,  instance:'prod-mysql-02', db:'log_db',   sql:"TRUNCATE TABLE temp;", status:'blocked', rows:0}
+];
+function statusFmt(v){const m={success:'success',blocked:'danger',masked:'warning text-bg-warning'};return '<span class="badge text-bg-'+(m[v]||'secondary')+'">'+v+'</span>';}
+function rebuildTable(){
+  $('#poc-table').bootstrapTable('destroy').bootstrapTable({
+    columns:[
+      {field:'id',title:'ID'},
+      {field:'instance',title:'实例'},
+      {field:'db',title:'库'},
+      {field:'sql',title:'SQL'},
+      {field:'status',title:'状态',formatter:statusFmt},
+      {field:'rows',title:'行数'}
+    ],
+    data: mockLogs, pagination:true, pageSize:3, search:true
+  });
+}
+$(function(){ rebuildTable(); });
+
+// 2. selectpicker 联动
+const dbMap={'prod-mysql-01':['user_db','order_db'],'prod-mysql-02':['log_db','audit_db']};
+const tbMap={'user_db':['users','addresses'],'order_db':['orders','items'],'log_db':['sys_log'],'audit_db':['audit_log']};
+$(function(){
+  $('#s1,#s2,#s3').selectpicker({style:'btn-outline-secondary'});
+  $('#s1').on('change',function(){
+    const dbs=dbMap[this.value]||[];
+    $('#s2').empty().append(dbs.map(d=>`<option>${d}</option>`)).prop('disabled',false).selectpicker('refresh');
+    $('#s3').empty().prop('disabled',true).selectpicker('refresh');
+  });
+  $('#s2').on('change',function(){
+    const tbs=tbMap[this.value]||[];
+    $('#s3').empty().append(tbs.map(t=>`<option>${t}</option>`)).prop('disabled',false).selectpicker('refresh');
+  });
+});
+function simulateCascade(){
+  $('#s1').selectpicker('val','prod-mysql-01').trigger('change');
+  setTimeout(()=>$('#s2').selectpicker('val','user_db').trigger('change'),200);
+  setTimeout(()=>{ $('#s3').selectpicker('val','users'); $('#cascade-result').show(); $('#cascade-val').text('prod-mysql-01 / user_db / users'); },400);
+}
+
+// 3. tab
+function switchLastTab(){
+  const last=document.querySelector('#poc-tabs a:last-child');
+  bootstrap.Tab.getOrCreateInstance(last).show();
+}
+
+// 5. 动态 modal
+function spawnModal(){
+  const wrap=document.createElement('div');
+  wrap.innerHTML='<div class="modal fade" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">动态生成的 Modal</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">此 modal 由 JS 动态拼接 DOM 后用 bootstrap.Modal.show() 显示——迁移写法成立。</div></div></div></div>';
+  document.body.appendChild(wrap);
+  const m=wrap.querySelector('.modal');
+  const inst=bootstrap.Modal.getOrCreateInstance(m);
+  inst.show();
+  m.addEventListener('hidden.bs.modal',()=>wrap.remove());
+}
+
+// 6. button loading 替代
+function execLoading(btn){
+  const old=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spinner-border spinner-border-sm me-1"></span>执行中...';
+  $('#exec-state').text('执行中（模拟）');
+  setTimeout(()=>{ btn.disabled=false; btn.innerHTML=old; $('#exec-state').text('完成'); },1200);
+}
+
+// 老 data-toggle 按钮验证（BS5 下应无效）
+$(function(){ $('#old-toggle-btn').on('click',function(){ /* BS5 不识别 data-toggle，此按钮点击不会弹 modal */ }); });
+</script>

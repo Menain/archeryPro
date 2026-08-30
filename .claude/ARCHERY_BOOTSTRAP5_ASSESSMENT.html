@@ -1,0 +1,327 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archery BS5 迁移评估</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b23a2e;--accent-soft:#f3e3df;--ink:#14171f;--slate:#3d4453;--muted:#6b7280;
+    --paper:#f6f5f2;--surface:#ffffff;--surface-2:#efece6;--border:#e2ddd3;--rule:#d8d2c5;
+    --success:#2f7d5b;--success-soft:#e2efe8;--amber:#a9700e;--amber-soft:#f4ead2;--code-bg:#efece6;
+    --shadow:0 1px 2px rgba(20,23,31,.04),0 2px 6px rgba(20,23,31,.04);
+    --fd:"IBM Plex Serif",Georgia,serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",Consolas,monospace;
+  }
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --accent:#e06a57;--accent-soft:#3a201c;--ink:#e9e6df;--slate:#c4c0b6;--muted:#8f8a7e;
+      --paper:#16181f;--surface:#1d212c;--surface-2:#232733;--border:#2e3340;--rule:#2a2f3b;
+      --success:#57b089;--success-soft:#1c2e26;--amber:#e0a94a;--amber-soft:#332a17;--code-bg:#232733;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"]{
+    --accent:#e06a57;--accent-soft:#3a201c;--ink:#e9e6df;--slate:#c4c0b6;--muted:#8f8a7e;
+    --paper:#16181f;--surface:#1d212c;--surface-2:#232733;--border:#2e3340;--rule:#2a2f3b;
+    --success:#57b089;--success-soft:#1c2e26;--amber:#e0a94a;--amber-soft:#332a17;--code-bg:#232733;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .shell{display:grid;grid-template-columns:200px 1fr;gap:48px;max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+  @media(max-width:960px){.shell{grid-template-columns:1fr;gap:0;padding:24px 16px 64px}}
+  header.hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 0 36px}
+  .hero .eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+  .hero h1{font-family:var(--fd);font-weight:600;font-size:32px;line-height:1.15;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+  .hero .lede{color:var(--slate);font-size:16.5px;max-width:64ch;margin:0;text-wrap:balance}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:13px}
+  .chip b{font-family:var(--fm);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  @media(max-width:960px){nav.toc{position:static;margin-bottom:24px}}
+  nav.toc .toc-label{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  nav.toc li a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--slate);text-decoration:none;border-radius:0 4px 4px 0;line-height:1.35}
+  nav.toc li a:hover{background:var(--surface-2);color:var(--ink)}
+  nav.toc li a .n{font-family:var(--fm);color:var(--muted);font-size:11px;margin-right:6px;font-variant-numeric:tabular-nums}
+  nav.toc li.group a{font-weight:600;color:var(--ink);margin-top:14px;border-left-color:var(--rule)}
+  nav.toc li.group:first-child a{margin-top:0}
+  main h2{font-family:var(--fd);font-weight:600;font-size:23px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+  main .sect-intro{color:var(--slate);margin:0 0 22px;max-width:64ch}
+  main h3{font-family:var(--fb);font-weight:600;font-size:15px;margin:0 0 4px;color:var(--ink)}
+  main p{margin:0 0 14px}
+  main ul{margin:0 0 16px;padding-left:20px}main ul li{margin:0 0 7px}
+  main section{margin-bottom:50px;scroll-margin-top:24px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;display:block;overflow-x:auto;max-width:100%}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:normal}
+  th{font-weight:500;color:var(--muted);font-family:var(--fm);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.num{font-family:var(--fm);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td .hi{color:var(--accent);font-weight:500}
+  code.path{font-family:var(--fm);font-size:12.5px;background:var(--code-bg);color:var(--ink);padding:1px 6px;border-radius:4px;border:1px solid var(--border);white-space:nowrap}
+  .lbl{display:inline-block;font-family:var(--fm);font-size:11px;font-weight:500;padding:2px 7px;border-radius:4px;letter-spacing:.02em;vertical-align:1px}
+  .lbl-reuse{color:var(--success);background:var(--success-soft)}
+  .lbl-build{color:var(--accent);background:var(--accent-soft)}
+  .lbl-fix{color:var(--amber);background:var(--amber-soft)}
+  .callouts{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0 8px}
+  .callout{border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface);padding:15px 18px;border-radius:0 8px 8px 0}
+  .callout h3{margin:0 0 5px;color:var(--accent);font-size:14px;font-weight:600}
+  .callout p{margin:0;font-size:14px;color:var(--slate)}
+  .premise{border:1px solid var(--border);background:var(--amber-soft);border-radius:8px;padding:12px 14px;margin:14px 0}
+  .premise .pt{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);margin:0 0 4px}
+  .premise p{margin:0;font-size:13.5px;color:var(--slate)}
+  .kv{font-size:14px;color:var(--slate)}.kv b{color:var(--ink);font-weight:500}
+  .rule{border:none;border-top:1px solid var(--rule);margin:28px 0}
+  footer.foot{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:13px}
+  footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  a:focus{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Phase 0 代码盘点 · 基于 Archery 1.14.0 真实代码</p>
+    <h1>Archery Bootstrap 5 迁移评估</h1>
+    <p class="lede">对《Archery 前端 Bootstrap 3 → 5.3 改造升级计划》的可行性、工作量、效果与替代路径评估。所有数字来自仓库只读盘点（排除 vendor 库），覆盖方案要求的前端依赖、模板、JS、CSS、BS3 API、组件使用、风险页面与工期。</p>
+    <div class="chips">
+      <span class="chip">模板 <b>44</b></span>
+      <span class="chip">内联JS <b>13,485行</b></span>
+      <span class="chip">BS5移除类名 <b>970+</b></span>
+      <span class="chip">jQuery API <b>76次</b></span>
+      <span class="chip">复杂档 <b>上沿</b></span>
+      <span class="chip">修正工期 <b>45–55人日</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc">
+    <p class="toc-label">目录</p>
+    <ol>
+      <li class="group"><a href="#conclusion"><span class="n">·</span>核心结论</a></li>
+      <li><a href="#inventory"><span class="n">1</span>盘点数字</a></li>
+      <li><a href="#issues"><span class="n">2</span>方案问题</a></li>
+      <li><a href="#effort"><span class="n">3</span>工作量校准</a></li>
+      <li><a href="#effect"><span class="n">4</span>升级效果</a></li>
+      <li><a href="#alternatives"><span class="n">5</span>BS版本与替代路径</a></li>
+      <li><a href="#recommend"><span class="n">6</span>建议</a></li>
+      <li><a href="#prereq"><span class="n">7</span>动工前置与DoD</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="conclusion">
+      <h2>核心结论</h2>
+      <p class="sect-intro">方案方向正确（BS5.3 + 渐进迁移 + 不引 SPA + 基于真实代码），可执行。但有 6 处需修正，工作量对 Archery 偏乐观，且有一个被低估的成败关键（bootstrap-table）和一个被高估的风险组（editable/popover/tooltip/glyphicon）。</p>
+      <div class="callouts">
+        <div class="callout"><h3>① 方向对，可执行</h3><p>BS5.3 是唯一合理目标；BS4 是死胡同（将 EOL，省的 15-25% 不值得）。"渐进迁移 + 兼容层 + 不动业务"的策略成立。</p></div>
+        <div class="callout"><h3>② bootstrap-table 是成败关键，须前置 PoC</h3><p>144 次调用横跨 27 个文件，是核心组件。方案标"中危"偏低——应在 Phase 0.5 做兼容 PoC，结果决定全盘工作量口径。这是最大工作量杠杆。</p></div>
+        <div class="callout"><h3>③ 工作量偏乐观约 15-30%</h3><p>方案"复杂 35-50 人日"；盘点显示 Archery 是复杂档上沿：正常 60-70、保守 80-95。修正后（bootstrap-table PoC 前置 + Tabler 替 SB2 + 风险组件降级）可压到 45-55。</p></div>
+        <div class="callout"><h3>④ 视觉到位，交互不变</h3><p>BS5 升级让视觉现代化（远超换肤，连组件骨架都换），但仍是服务端渲染+jQuery 多页模式，非现代化交互。要即时响应需叠加 htmx，不是 Vue。</p></div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section id="inventory">
+      <h2>盘点核心数字</h2>
+      <p class="sect-intro">范围：sql/templates(33) + common/templates(11) 业务模板 + common/static/dist/js 业务 JS。已排除 common/static 下全部 vendor 库。</p>
+
+      <h3>模板与 JS 规模</h3>
+      <table>
+        <thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>业务模板总数</td><td class="num"><b>44</b></td><td>sql 33 + common 11</td></tr>
+          <tr><td>继承 base.html</td><td class="num">38</td><td>不继承的 6 个：base/login/2fa/dictionaryexport/legacy_login_form/workflow_display</td></tr>
+          <tr><td>含 {% include %}</td><td class="num">4 模板 / 5 处</td><td>login×2 → legacy_login_form；3 页 → workflow_display</td></tr>
+          <tr><td>模板总行数</td><td class="num">21,292</td><td>其中 <b>内联 JS 13,485 行（占 63%）</b>——迁移主战场</td></tr>
+          <tr><td>含 &gt;30 行内联 JS 的模板</td><td class="num">34</td><td>最大：sqlquery 1514 / dbdiagnostic 890 / instanceaccount 860 / sqladvisor 819 / data_dictionary 710 / detail 637 / slowquery 630 / sqlsubmit 617</td></tr>
+          <tr><td>业务 JS 文件</td><td class="num">2 个 / 186 行</td><td>formatter.js(99, 生成 BS3 label HTML)、utils.js(87)</td></tr>
+          <tr><td>放错位置的自研代码</td><td class="num hi">ace-init.js 382 行</td><td>在 vendor 目录 <code class="path">common/static/ace/</code> 内，迁移时不可按 vendor 漏掉</td></tr>
+        </tbody>
+      </table>
+
+      <h3>BS3 → BS5 触点</h3>
+      <table>
+        <thead><tr><th>类别</th><th>次数</th><th>详情</th></tr></thead>
+        <tbody>
+          <tr><td>BS3 jQuery 插件 API</td><td class="num"><b>76</b></td><td><code>.modal(</code> 52 / <code>.button(</code> 19 / <code>.tab(</code> 5；<code>.tooltip/.popover/.collapse/.alert/.dropdown</code> 全为 0</td></tr>
+          <tr><td>BS3 data 属性（真语义）</td><td class="num">~109</td><td>data-dismiss 63 + data-target 12 + 真 BS3 data-toggle ~34（65 个 data-toggle 实属 bootstrap-table，已剔除）</td></tr>
+          <tr><td>BS5 已移除类名</td><td class="num hi"><b>970+</b></td><td>form-group 361 / panel 315 / control-label 146 / btn-default 45 / pull-left 14 / pull-right 9 / input-group-addon 5 / navbar-default 2（well/has-error 为 0）</td></tr>
+          <tr><td>Glyphicons</td><td class="num">21 个 / 8 种</td><td>残留极少：glyphicon-plus 12 / -time 3 / -ok/-minus/-eye-open/-export/-arrow-up/-arrow-right 各 1。30 分钟可整体替换为 Font Awesome</td></tr>
+        </tbody>
+      </table>
+
+      <h3>第三方组件实际使用（判断"在用 vs 无需迁移"）</h3>
+      <table>
+        <thead><tr><th>组件</th><th>调用</th><th>涉及文件</th><th>判断</th></tr></thead>
+        <tbody>
+          <tr><td>bootstrapTable</td><td class="num hi">144</td><td>27</td><td><span class="lbl lbl-build">必迁·最高危</span> 核心组件，PoC 前置</td></tr>
+          <tr><td>selectpicker</td><td class="num hi">205</td><td>19</td><td><span class="lbl lbl-build">必迁</span> 调用量第一</td></tr>
+          <tr><td>daterangepicker</td><td class="num">10</td><td>10</td><td><span class="lbl lbl-build">在用</span></td></tr>
+          <tr><td>bootstrapSwitch</td><td class="num">7</td><td>3</td><td><span class="lbl lbl-fix">移除</span>→BS5 原生 form-switch</td></tr>
+          <tr><td>fileinput</td><td class="num">6</td><td>2</td><td><span class="lbl lbl-build">在用</span> sqlanalyze/sqlsubmit</td></tr>
+          <tr><td>datetimepicker</td><td class="num">2</td><td>2</td><td><span class="lbl lbl-fix">替换</span>→flatpickr，仅 detail/my2sql</td></tr>
+          <tr><td>editable 直接调用</td><td class="num">0</td><td>1</td><td><span class="lbl lbl-reuse">低危·可移除</span> 仅 param.html 列配置用 bootstrap-table-editable</td></tr>
+          <tr><td>ace / marked / sql-formatter</td><td>—</td><td>—</td><td><span class="lbl lbl-reuse">无需迁移</span> 与 Bootstrap 无耦合</td></tr>
+        </tbody>
+      </table>
+
+      <h3>迁移风险最高的 5 个业务模板</h3>
+      <table>
+        <thead><tr><th>#</th><th>模板</th><th>内联JS</th><th>风险理由</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>sqlquery.html</td><td class="num">1514</td><td>4 次 <code>.tab('show')</code> 编程式动态建/销标签页；JS 字符串拼接生成 BS3 DOM（data-toggle="modal/tooltip/table"）；ace+sqlFormatter+3 tooltip</td></tr>
+          <tr><td>2</td><td>instanceaccount.html</td><td class="num">860</td><td>12 次 <code>.modal(</code> 全仓最高 + 42 个 modal 对话框；9 bsTable+28 selectpicker</td></tr>
+          <tr><td>3</td><td>data_dictionary.html</td><td class="num">710</td><td>107 处旧类名（全仓第 2）；6 次 .modal + 10 bsTable + 14 modal</td></tr>
+          <tr><td>4</td><td>sqladvisor.html</td><td class="num">819</td><td>27 次 <code>bootstrapTable(</code> 全仓最高；5 种组件</td></tr>
+          <tr><td>5</td><td>sqlsubmit.html</td><td class="num">617</td><td>组件种类最多（6 种）；5 次 <code>.button('loading'/'reset')</code> BS3 按钮状态</td></tr>
+        </tbody>
+      </table>
+      <p class="kv">次高风险：<code class="path">detail.html</code>（637 行 JS、21 modal、datetime+daterange 双日期组件）、<code class="path">common/config.html</code>（545 行 JS、<b>248 处旧类名全仓密度第一</b>——Django 表单整体渲染，改类名不能只改模板）。</p>
+    </section>
+
+    <hr class="rule">
+
+    <section id="issues">
+      <h2>方案存在的问题</h2>
+      <p class="sect-intro">方案整体专业，6 处需修正。其中 A 是最大遗漏，B-D 是风险标注与实际不符。</p>
+      <table>
+        <thead><tr><th>#</th><th>问题</th><th>方案现状</th><th>实际/修正</th></tr></thead>
+        <tbody>
+          <tr><td class="num">A</td><td><b>bootstrap-table 风险被标"中"</b></td><td>6.5 标中危</td><td>144 次/27 文件，核心组件，BS5 兼容性是全迁移成败关键。应升<b>最高危</b>，且 Phase 0.5 优先 PoC。方案缺这步前置。</td></tr>
+          <tr><td class="num">B</td><td><b>editable 标"高风险"</b></td><td>6.6 标高危</td><td>直接调用 0，仅 param.html 1 页列配置用。应降<b>低危·直接移除</b>，1-2 人日。违反方案自己的原则二。</td></tr>
+          <tr><td class="num">C</td><td><b>popover/tooltip 高估</b></td><td>16 章列高危</td><td>popover 全项目 0 使用；tooltip 仅 3 处声明式 data-toggle，无 <code>.tooltip()</code> 初始化。实际近零。</td></tr>
+          <tr><td class="num">D</td><td><b>glyphicon 工作量高估</b></td><td>7.7 单列专项</td><td>21 个/8 种，30 分钟整体替换 Font Awesome。不必单列高危。</td></tr>
+          <tr><td class="num">E</td><td><b>config.html 表单渲染难点漏提</b></td><td>未提</td><td>248 处旧类名全仓密度第一，Django 表单整体渲染，改类名可能要动 form 定义或加全局处理，不能只改模板。</td></tr>
+          <tr><td class="num">F</td><td><b>ace-init.js 放 vendor 目录</b></td><td>未提</td><td>382 行自研在 <code class="path">common/static/ace/</code>，方案"排除 vendor"规则会把它漏掉。需显式纳入。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section id="effort">
+      <h2>工作量校准</h2>
+      <p class="sect-intro">方案区间：较小 15-20 / 正常 20-35 / 复杂 35-50 / "超 50"。用盘点数字分项校准。</p>
+      <table>
+        <thead><tr><th>分项</th><th>校准人日</th><th>依据</th></tr></thead>
+        <tbody>
+          <tr><td>基础设施（BS5+jQuery3.7+兼容层+theme 骨架）</td><td class="num">4-7</td><td>Phase 1</td></tr>
+          <tr><td>base.html + SB Admin 2 主题重做</td><td class="num">6-10</td><td>方案 6.2 高危，navbar/sidebar/footer/card/modal/dropdown 布局</td></tr>
+          <tr><td>公共组件（bsTable 144/27 + selectpicker 205/19 + fileinput + daterangepicker + metisMenu）</td><td class="num">10-16</td><td>bsTable 是大头</td></tr>
+          <tr><td>高风险组件替换（editable 移除 / datetimepicker→flatpickr / switch→原生）</td><td class="num">2-4</td><td>实际比方案估轻（B/C/D 修正后）</td></tr>
+          <tr><td>BS3 旧类 970+ 替换（含 config.html 表单渲染）</td><td class="num">5-8</td><td>含 E 难点</td></tr>
+          <tr><td>data 属性 109 + jQuery API 76 迁移</td><td class="num">4-7</td><td>散在 34 模板内联 JS</td></tr>
+          <tr><td>44 业务页面逐个迁移（含前 5 大风险页）</td><td class="num">12-20</td><td>sqlquery/instanceaccount/data_dictionary/sqladvisor/sqlsubmit</td></tr>
+          <tr><td>回归测试 + SQL 查询/审核专项</td><td class="num">5-8</td><td>方案 14/15</td></tr>
+          <tr><td>bug 修复 + 缓冲</td><td class="num">6-10</td><td>Phase 7</td></tr>
+          <tr><td><b>合计</b></td><td class="num"><b>54-90</b></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>口径</th><th>方案</th><th>校准</th><th>修正后（见建议）</th></tr></thead>
+        <tbody>
+          <tr><td>最乐观</td><td class="num">15</td><td class="num">~50</td><td class="num">~40</td></tr>
+          <tr><td><b>正常</b></td><td class="num">20-35</td><td class="num hi"><b>60-70</b></td><td class="num"><b>45-55</b></td></tr>
+          <tr><td>保守</td><td class="num">35-50</td><td class="num hi">80-95</td><td class="num">70-85</td></tr>
+        </tbody>
+      </table>
+      <div class="premise">
+        <p class="pt">结论</p>
+        <p>方案量级框架对，但 Archery 不是"较小/正常"，是<b>复杂档上沿甚至超出</b>。正常 60-70 落在方案"复杂 35-50"区间之外（偏上约 15-30%），保守 80-95 超方案上限。根因：13,485 行内联 JS + 无构建系统/无模块化 + 动态拼接 BS3 DOM（sqlquery 的 <code>.tab('show')</code>）+ bootstrap-table 强耦合，调试成本高。方案 35-50 实际只够"基础设施+主题+部分页面"的非全量迁移。</p>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section id="effect">
+      <h2>升级后的效果</h2>
+      <p class="sect-intro">分两面看——视觉与交互是两件事。</p>
+      <table>
+        <thead><tr><th>维度</th><th>BS5 升级后</th><th>对照</th></tr></thead>
+        <tbody>
+          <tr><td><b>视觉</b></td><td>✅ <b>现代化到位</b>。BS5.3 是现代 CSS（CSS 变量、flexbox grid、card 替 panel、现代 form），配 Modern Admin Theme 后视觉达"现代清爽 admin"。</td><td>远超 P6 换肤——连组件骨架都换，不是只换皮。</td></tr>
+          <tr><td><b>交互</b></td><td>⚠️ <b>模式不变</b>。方案明确不引 SPA、未提 htmx。升级后仍是服务端渲染 + jQuery + 局部 AJAX 的传统多页模式。</td><td>现代化组件，但非现代化交互。</td></tr>
+        </tbody>
+      </table>
+      <p class="kv"><b>含义</b>：BS5 升级让<b>视觉到位、交互模式不变</b>。若"现代化 UI 交互"包含即时响应/无刷新审批/富交互，BS5 单独不够，需在其上叠加 htmx（详情审批/执行/状态几处高频点，即之前的 P7 思路），不必上 Vue。</p>
+    </section>
+
+    <hr class="rule">
+
+    <section id="alternatives">
+      <h2>BS 版本与替代路径</h2>
+      <p class="sect-intro">回答"BS5.3 是否最优 / 有无大幅省力的替代"。先看为什么 BS4 不行，再看真正省力的杠杆在哪。</p>
+
+      <h3>为什么不迁 BS4</h3>
+      <p>BS3→BS4 也要做 panel→card、移除 glyphicons、pull-left→float-*、form-group 变化（这些 BS4 就要），只省下 BS5 特有的 <code>data-bs-</code> 前缀 + jQuery API 重写（约省 15-25%）。但 <b>BS4 已停止主线开发</b>（4.6.x 是末梢，官方主推 5），迁 BS4 = 省一点工却换一个将 EOL 的版本，未来还得再迁 5。<b>死胡同，不推荐。</b></p>
+
+      <h3>路径对比</h3>
+      <table>
+        <thead><tr><th>路径</th><th>正常人日</th><th>效果</th><th>评价</th></tr></thead>
+        <tbody>
+          <tr><td>方案原样（BS3→BS5.3 逐组件 + 手搓 SB2）</td><td class="num">60-70</td><td>视觉现代·交互传统</td><td><span class="lbl lbl-fix">偏乐观</span></td></tr>
+          <tr><td><b>修正版（bsTable PoC 前置 + Tabler 替 SB2 + 风险组件降级）</b></td><td class="num hi"><b>45-55</b></td><td>同上更稳</td><td><span class="lbl lbl-reuse">推荐</span></td></tr>
+          <tr><td>BS3→BS4</td><td class="num">50-60</td><td>落伍</td><td><span class="lbl lbl-build">死胡同</span></td></tr>
+          <tr><td>BS3+htmx 不升 BS（P6+P7）</td><td class="num">11-22</td><td>视觉天花板低（已否决）</td><td><span class="lbl lbl-build">不推荐</span></td></tr>
+          <tr><td>Vue 重写</td><td class="num">100-150+</td><td>现代·富交互</td><td><span class="lbl lbl-build">明确不要</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>真正能大幅省力的 3 个杠杆（非换 BS 版本）</h3>
+      <ul>
+        <li><b>① bootstrap-table BS5 PoC 前置</b>（省 10-20 人日）：若 bootstrap-table 1.22+ 官方支持 BS5，144 次调用大多不用改调用方式，只改 <code>data-bs</code> 前缀和类名。这是最大杠杆，方案没把它前置。</li>
+        <li><b>② SB Admin 2 用现成 BS5 admin 主题替代手搓</b>（省 3-5 人日）：如 Tabler（基于 BS5，自带侧边栏/卡片/暗色/响应式），替掉方案 6.2 高危手搓，且拿到原生暗色。</li>
+        <li><b>③ 风险组件降级</b>（省 2-3 人日）：editable 直接移除、datetimepicker→flatpickr（2 页）、switch→原生（3 页）、glyphicon 30 分钟——方案方向对但风险标高，实际 3-4 人日。</li>
+      </ul>
+      <p class="kv">组合 ①②③，正常可从 60-70 压到 <b>45-55 人日</b>，效果不降。</p>
+    </section>
+
+    <hr class="rule">
+
+    <section id="recommend">
+      <h2>建议</h2>
+      <ul>
+        <li><b>1. 目标保留 BS5.3</b>——唯一合理目标，BS4 是死胡同。</li>
+        <li><b>2. Phase 0.5 先做 bootstrap-table 在 BS5 下的兼容 PoC</b>（1-2 人日）。结果决定全盘工作量口径——方案缺的最关键前置。在 sqlquery.html 上做最小验证（含 4 次 <code>.tab('show')</code> 动态标签页 + 动态拼接 DOM 这两个最难模式）。</li>
+        <li><b>3. SB Admin 2 不手搓</b>，评估用 Tabler 等 BS5 现成 admin 主题替代。省高危重做 + 拿原生暗色。</li>
+        <li><b>4. 修正风险标注</b>：editable→低危移除、popover/tooltip→近零、glyphicon→30 分钟；bootstrap-table→最高危并前置 PoC；ace-init.js 显式纳入（非 vendor）。</li>
+        <li><b>5. 若要"现代化交互"</b>（不止现代视觉），在 BS5 上叠加 htmx（详情审批/执行/状态几处高频点），不必上 Vue。</li>
+        <li><b>6. 工期按正常 45-55（修正后）/ 保守 70-85 立项</b>，勿用方案 35-50。</li>
+      </ul>
+    </section>
+
+    <hr class="rule">
+
+    <section id="prereq">
+      <h2>动工前置与 Definition of Done</h2>
+      <h3>动工前必做（Phase 0.5）</h3>
+      <ul>
+        <li>bootstrap-table × BS5 兼容 PoC（在 sqlquery.html 最难路径上验证）</li>
+        <li>Tabler 替代 SB Admin 2 的可行性评估（布局契约对比）</li>
+        <li>config.html 的 Django 表单整体渲染类名处理方案（form 定义 vs 全局处理）</li>
+      </ul>
+      <h3>完成的验收重点（沿用方案 31/32，补修正项）</h3>
+      <ul>
+        <li>BS5.3 + jQuery 3.7 正常；Theme/Sidebar/Navbar/Modal/Dropdown/Tooltip/Collapse 正常</li>
+        <li>bootstrap-table 144 次/27 文件全绿；selectpicker 205 次/19 文件全绿</li>
+        <li>SQL 查询（含 1514 行 sqlquery.html 全交互：动态标签页/编辑器/格式化/大结果集/导出）</li>
+        <li>SQL 审核/工单全流程（业务状态机不变）</li>
+        <li>editable 已移除且 param.html 列编辑有替代或砍功能；datetimepicker 2 页已换 flatpickr；switch 3 页已换原生</li>
+        <li>BS3 残留扫描为 0（data-toggle/data-dismiss/glyphicon/panel/form-group/btn-default）</li>
+        <li>Chrome/Edge/Firefox/Android Chrome 回归</li>
+      </ul>
+      <div class="premise">
+        <p class="pt">最终原则</p>
+        <p>本项目是<b>前端基础设施升级</b>，不是业务重构。升级后：UI 更现代，业务行为尽量一致。bootstrap-table PoC 通过 = 项目可行性的硬门槛，不通过则需重估是否改走"保留 BS3 + 局部现代化"或 Vue 路线。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>ARCHERY_BOOTSTRAP5_ASSESSMENT · 基于 Archery 1.14.0 仓库 Phase 0 只读盘点</span>
+    <span>数字引自 2026-08-29 代码核实，动工前请再校验</span>
+  </div>
+</footer>

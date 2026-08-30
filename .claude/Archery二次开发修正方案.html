@@ -1,0 +1,607 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archery 二开修正方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b23a2e;
+    --accent-soft:#f3e3df;
+    --ink:#14171f;
+    --slate:#3d4453;
+    --muted:#6b7280;
+    --paper:#f6f5f2;
+    --surface:#ffffff;
+    --surface-2:#efece6;
+    --border:#e2ddd3;
+    --rule:#d8d2c5;
+    --success:#2f7d5b;
+    --success-soft:#e2efe8;
+    --amber:#a9700e;
+    --amber-soft:#f4ead2;
+    --code-bg:#efece6;
+    --shadow:0 1px 2px rgba(20,23,31,.04),0 2px 6px rgba(20,23,31,.04);
+    --font-display:"IBM Plex Serif",Georgia,serif;
+    --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --accent:#e06a57;
+      --accent-soft:#3a201c;
+      --ink:#e9e6df;
+      --slate:#c4c0b6;
+      --muted:#8f8a7e;
+      --paper:#16181f;
+      --surface:#1d212c;
+      --surface-2:#232733;
+      --border:#2e3340;
+      --rule:#2a2f3b;
+      --success:#57b089;
+      --success-soft:#1c2e26;
+      --amber:#e0a94a;
+      --amber-soft:#332a17;
+      --code-bg:#232733;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"]{
+    --accent:#e06a57;
+    --accent-soft:#3a201c;
+    --ink:#e9e6df;
+    --slate:#c4c0b6;
+    --muted:#8f8a7e;
+    --paper:#16181f;
+    --surface:#1d212c;
+    --surface-2:#232733;
+    --border:#2e3340;
+    --rule:#2a2f3b;
+    --success:#57b089;
+    --success-soft:#1c2e26;
+    --amber:#e0a94a;
+    --amber-soft:#332a17;
+    --code-bg:#232733;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .shell{display:grid;grid-template-columns:200px 1fr;gap:48px;max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+  @media(max-width:960px){.shell{grid-template-columns:1fr;gap:0;padding:24px 16px 64px}}
+  header.hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 0 36px}
+  .hero .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 12px}
+  .hero h1{font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1.15;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+  .hero .lede{color:var(--slate);font-size:16.5px;max-width:64ch;margin:0;text-wrap:balance}
+  .hero .lede+.lede{margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:13px}
+  .chip b{font-family:var(--font-mono);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  @media(max-width:960px){nav.toc{position:static;margin-bottom:24px}}
+  nav.toc .toc-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  nav.toc li a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--slate);text-decoration:none;border-radius:0 4px 4px 0;line-height:1.35}
+  nav.toc li a:hover{background:var(--surface-2);color:var(--ink)}
+  nav.toc li a .n{font-family:var(--font-mono);color:var(--muted);font-size:11px;margin-right:6px;font-variant-numeric:tabular-nums}
+  nav.toc li.group a{font-weight:600;color:var(--ink);margin-top:14px;border-left-color:var(--rule)}
+  nav.toc li.group:first-child a{margin-top:0}
+  main h2{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+  main .sect-intro{color:var(--slate);margin:0 0 24px;max-width:64ch}
+  main h3{font-family:var(--font-body);font-weight:600;font-size:15px;margin:0 0 4px;color:var(--ink)}
+  main p{margin:0 0 14px}
+  main ul{margin:0 0 16px;padding-left:20px}
+  main ul li{margin:0 0 7px}
+  main section{margin-bottom:52px;scroll-margin-top:24px}
+  .phase{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  .phase-head{display:flex;align-items:baseline;gap:14px;padding:20px 24px 16px;border-bottom:1px solid var(--rule)}
+  .phase-tag{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px;flex-shrink:0}
+  .phase-head h2{margin:0;font-size:21px}
+  .phase-head .verdict{margin-left:auto;font-size:12px;color:var(--muted);font-family:var(--font-mono);white-space:nowrap}
+  .phase-body{padding:18px 24px 22px}
+  .phase-body dl{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin:0 0 18px}
+  @media(max-width:560px){.phase-body dl{grid-template-columns:1fr;gap:6px}}
+  .phase-body dt{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .phase-body dd{margin:0;font-size:14.5px}
+  .lbl{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;padding:2px 7px;border-radius:4px;letter-spacing:.02em;vertical-align:1px}
+  .lbl-reuse{color:var(--success);background:var(--success-soft)}
+  .lbl-build{color:var(--accent);background:var(--accent-soft)}
+  .lbl-fix{color:var(--amber);background:var(--amber-soft)}
+  code.path{font-family:var(--font-mono);font-size:12.5px;background:var(--code-bg);color:var(--ink);padding:1px 6px;border-radius:4px;border:1px solid var(--border);white-space:nowrap}
+  .paths{display:flex;flex-direction:column;gap:5px}
+  .paths code.path{display:inline-block;width:fit-content}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px;display:block;overflow-x:auto;max-width:100%}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:normal}
+  th{font-weight:500;color:var(--muted);font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td .tok{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--slate)}
+  .callouts{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0 8px}
+  .callout{border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface);padding:16px 18px;border-radius:0 8px 8px 0}
+  .callout h3{margin:0 0 6px;color:var(--accent);font-size:14px;font-weight:600}
+  .callout p{margin:0;font-size:14px;color:var(--slate)}
+  .diff{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+  @media(max-width:640px){.diff{grid-template-columns:1fr}}
+  .diff > div{padding:12px 14px}
+  .diff .old{background:var(--surface-2);border-right:1px solid var(--border)}
+  @media(max-width:640px){.diff .old{border-right:none;border-bottom:1px solid var(--border)}}
+  .diff .new{background:var(--success-soft)}
+  .diff .h{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 6px}
+  .rule{border:none;border-top:1px solid var(--rule);margin:28px 0}
+  .kv{font-size:14px;color:var(--slate)}
+  .kv b{color:var(--ink);font-weight:500}
+  .premise{border:1px solid var(--border);background:var(--amber-soft);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .premise .pt{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);margin:0 0 4px}
+  .premise p{margin:0;font-size:13.5px;color:var(--slate)}
+  footer.foot{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:13px}
+  footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  a:focus,button:focus{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">基于 Archery 1.14.0 真实架构 · 已通过 grilling 压力测试</p>
+    <h1>Archery 二次开发修正方案</h1>
+    <p class="lede">原方案把 Archery 当空白底座设计，实际它已内置脱敏、查询/导出工单、可配置审批链、通知、认证、对象存储。本方案按真实代码标注每个改造点的复用与自研落点，纠正技术栈偏差，并重排优先级。</p>
+    <p class="lede">本版已经过 grilling 压力测试：<b>16 项决策落定、10 处修正回写</b>。后因前端路线升级（P6 换肤→BS3→BS5.3 全迁移），token 估算更新为 <b>95–157 万</b>（中位 ~120 万）。</p>
+    <div class="chips">
+      <span class="chip">版本 <b>1.14.0</b></span>
+      <span class="chip">阶段 <b>0–8</b></span>
+      <span class="chip">Token <b>95万–157万</b></span>
+      <span class="chip">前端 <b>BS3→5.3 升级中</b></span>
+      <span class="chip">状态 <b>已压力测试</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc">
+    <p class="toc-label">目录</p>
+    <ol>
+      <li class="group"><a href="#overview"><span class="n">·</span>修正总览</a></li>
+      <li><a href="#p0"><span class="n">P0</span>修正与重构</a></li>
+      <li><a href="#p1"><span class="n">P1</span>部署</a></li>
+      <li><a href="#p2"><span class="n">P2</span>审批流</a></li>
+      <li><a href="#p3"><span class="n">P3</span>预发免审+钩子</a></li>
+      <li><a href="#p4"><span class="n">P4</span>脱敏增量</a></li>
+      <li><a href="#p5"><span class="n">P5</span>工单归档</a></li>
+      <li><a href="#p6"><span class="n">P6</span>BS5 升级</a></li>
+      <li><a href="#p7"><span class="n">P7</span>HTMX(可选)</a></li>
+      <li><a href="#p8"><span class="n">P8</span>测试与上线</a></li>
+      <li class="group"><a href="#priority"><span class="n">·</span>优先级重排</a></li>
+      <li><a href="#tokens"><span class="n">·</span>Token 汇总</a></li>
+      <li><a href="#risk"><span class="n">·</span>风险与回滚</a></li>
+      <li><a href="#grilling"><span class="n">·</span>Grilling 决策附录</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>修正总览</h2>
+      <p class="sect-intro">原方案可行，但不修正就照做会返工。四处认知偏差影响最大——它们决定了 P4 要砍半、P3 落点要改、P5 技术栈要换、P6 前端路线升级。</p>
+      <div class="callouts">
+        <div class="callout">
+          <h3>① 脱敏已内置，不要自建中间件</h3>
+          <p>Archery 已有 <code class="path">DataMaskingColumns/DataMaskingRules</code> 模型 + <code class="path">sql/utils/data_masking.py</code>(310 行) + 各引擎 <code class="path">query_masking()</code> 钩子，在线查询已应用。P4 从"自建规则引擎"收敛为 5 项增量。</p>
+        </div>
+        <div class="callout">
+          <h3>② 查询/导出工单分类已存在</h3>
+          <p><code class="path">QueryPrivilegesApply</code> 是查询权限审批工单，<code class="path">SqlWorkflow.is_offline_export</code> 是离线导出工单。P2 无需新建分类体系，复用即可。</p>
+        </div>
+        <div class="callout">
+          <h3>③ 异步队列是 django-q2，不是 Celery</h3>
+          <p>全项目用 <code class="path">async_task()</code>（django-q2），无 Celery。P5 凡"Celery 定时任务"一律改为 django-q 的 <code class="path">async_task</code> + Beat schedule。</p>
+        </div>
+        <div class="callout">
+          <h3>④ P6 前端路线升级（换肤 → BS5 全迁移）</h3>
+          <p>换肤预览（<code class="path">P6换肤预览.html</code>）后，P6 从"BS3 换肤"升级为 <b>BS3→BS5.3 全迁移 + Tabler 替 SB2</b>——换肤只换皮不换骨，BS5 连组件骨架都现代化。PoC 已过（<code class="path">PoC_bootstrap5_验证.html</code>），拆成 ST0–ST9 子任务推进（<code class="path">前端迁移子任务清单.md</code>）。</p>
+        </div>
+      </div>
+      <p class="kv">另：<code class="path">sql/query.py</code> 查询主接口已迁 <code class="path">/api/v1/sqlquery/*</code>（提交 <code class="path">09b96768</code>），但<b>非纯死代码</b>——经代码核实，<code class="path">sql/urls.py:139–141</code> 仍引用其 <code class="path">querylog_audit</code> / <code class="path">generate_sql</code> / <code class="path">check_openai</code> 三个活视图，清理时只删已迁移的查询视图、保留这三个；<b>实例无 <code>env</code> 字段</b>，生产/预发用 <code class="path">InstanceTag</code> 区分；<b>base.html 无 <code>extra_css</code> block</b>，BS3 无 CSS 变量体系——这些都会在对应阶段处理。</p>
+    </section>
+
+    <hr class="rule">
+
+    <section id="p0">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P0</span><h2>修正与零行为变更重构</h2><span class="verdict">前置必做</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>目标</dt><dd>本方案评审通过 + 为 P6/P7 铺路的前置重构，不改任何运行时行为。</dd>
+            <dt>Token</dt><dd><span class="tok">11万–20万</span>（含调研 ~5.7万 + Playwright 基线 +1–2万）</dd>
+          </dl>
+          <p><span class="lbl lbl-build">自研</span> <b>base.html 片段化重构</b>：在 <code class="path">common/templates/base.html</code> 的 <code class="path">L21</code> 后新增 <code class="path">{% block extra_css %}</code>、<code class="path">{% block extra_js %}</code>；把内联的导航(<code class="path">L35–91</code>)、侧边栏(<code class="path">L93–287</code>)、2FA 模态(<code class="path">L291–390</code>)拆成 <code class="path">{% include %}</code> 片段。纯结构调整，渲染结果逐像素不变。降低后续与上游合并的冲突面。</p>
+          <div class="premise">
+            <p class="pt">Grilling 修正 · Q7</p>
+            <p>"零行为变更"靠 <b>Playwright 基线快照</b>保证：重构前对登录/列表/详情/审批/2FA 五类关键页面录 DOM 快照 + 截图，重构后逐项对比再动 P6/P7。这份基线可被 P8 的 E2E 复用。基线快照成本已计入 P0 token。</p>
+          </div>
+          <p><span class="lbl lbl-fix">修正</span> 逐 Phase 动工前，针对该 Phase 做一次定向代码核实（落点行号可能随上游更新漂移），再下刀。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p1">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P1</span><h2>部署</h2><span class="verdict">可行·轻改</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd>当前目录即 Archery 源码本体（非外部依赖）。<code class="path">src/docker/</code> 已含编排、<code class="path">nginx.conf</code>、<code class="path">supervisord.conf</code>。</dd>
+            <dt>Token</dt><dd><span class="tok">1.5万–3万</span></dd>
+          </dl>
+          <p><span class="lbl lbl-reuse">复用</span> 现有 <code class="path">src/docker/</code> 编排基线，在其上扩展而非另起。</p>
+          <p><span class="lbl lbl-build">自研</span> 调整 docker-compose（archery/mysql/redis/nginx）、<code class="path">.env.example</code>、Makefile（dev/migrate/createsuperuser/deploy/logs）、<code class="path">scripts/init_db.sh</code>、<code class="path">scripts/seed_instances.py</code>。</p>
+          <p><b>验收</b>：<code class="path">docker compose up -d</code> 后 80 端口返回登录页；实例连接测试成功。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p2">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P2</span><h2>工单流程与审批链</h2><span class="verdict">高度可行·多配置</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd>审批本就是"资源组 × 工单类型"维度可配置的多节点链，节点是 Django <code>Group</code>。</dd>
+            <dt>Token</dt><dd><span class="tok">4万–7万</span></dd>
+          </dl>
+          <div class="diff">
+            <div class="old"><p class="h">原方案</p>新建审批流配置、查询/导出工单分类、执行窗口、通知、权限矩阵。</div>
+            <div class="new"><p class="h">修正</p>审批链 / 执行窗口 / 通知 / 权限 / 认证 / 查询·导出工单 <b>全部已有</b>；仅"工单必填字段"需加表结构。</div>
+          </div>
+          <p style="margin-top:16px"><span class="lbl lbl-reuse">复用</span></p>
+          <div class="paths">
+            <code class="path">WorkflowAuditSetting (sql/models.py:487)</code>
+            <code class="path">CURRENT_AUDITOR 替换缝 (archery/settings.py:83)</code>
+            <code class="path">on_correct_time_period 执行窗口 (sql/utils/sql_review.py:44)</code>
+            <code class="path">notify + ding/feishu/wx API (sql/notify.py, common/utils/)</code>
+            <code class="path">LDAP/OIDC/CAS/钉钉 认证 (common/authenticate/)</code>
+            <code class="path">QueryPrivilegesApply 查询工单 (sql/models.py:538)</code>
+          </div>
+          <p style="margin-top:14px"><span class="lbl lbl-build">自研</span> 工单必填字段 <code class="path">change_reason / impact_scope / rollback_plan</code>：给 <code class="path">SqlWorkflow</code>（<code class="path">sql/models.py</code>）加字段 + migration + <code class="path">sql/form.py</code> 表单校验 + 模板渲染。审批流本身（生产 DDL: 提交→TL→DBA→执行；DML: 提交→TL→执行）靠配置 <code class="path">WorkflowAuditSetting</code> + <code class="path">auto_dml_level</code> 实现，不写代码。</p>
+          <p><b>验收</b>：测试 DDL 工单走完全链路；窗口外提交被 <code class="path">on_correct_time_period</code> 拦截；缺必填字段无法提交；状态变更触发通知。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p3">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P3</span><h2>预发免审与执行前钩子</h2><span class="verdict">可行·落点已修正</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd>免审机制已有（<code class="path">auto_review</code>），但"免审后自动执行"无现成通路；执行前无可插拔钩子。</dd>
+            <dt>Token</dt><dd><span class="tok">4万–8万</span>（原 6–12 万，grilling 砍自研 sqlglot 后下调）</dd>
+          </dl>
+          <div class="diff">
+            <div class="old"><p class="h">原方案</p>改 <code class="path">sql/workflow.py</code> 的 submit；自研 sqlglot 解析全套规则。</div>
+            <div class="new"><p class="h">修正</p>submit 实为 <code class="path">serializers.py:468</code>，免审复用 <code class="path">auto_review</code> 不改 submit；钩子复用 goInception parse，不自研解析器。</div>
+          </div>
+          <div class="premise">
+            <p class="pt">Grilling 修正 · Q5 + Q9 · 前提条件</p>
+            <p>预发<b>全自动无回头</b>（Q5=A）成立的前提是：<b>预发库可重建</b>——用备份随时恢复异常表/数据（Q9=B）。这条重建链路<b>必须存在</b>，否则全自动无回头等于赌钩子不漏判（钩子会漏）。若无重建链路，退回 Q5=B 设熔断。本前提需在动工前确认运维侧已具备。</p>
+          </div>
+          <p style="margin-top:16px"><span class="lbl lbl-reuse">复用</span> 免审：<code class="path">auto_review</code>（<code class="path">sql/utils/workflow_audit.py:226–271</code>）按 <code class="path">InstanceTag</code>（<code class="path">sql/models.py:124</code>）+ db类型 + 影响行数自动通过。给预发实例打 <code>env=staging</code> 标签，配 <code class="path">auto_review_tag</code> 即生效。goInception 已在 <code class="path">execute_check</code> 做禁用语句 / 高危 DDL / DDL·DML 混提检查（<code class="path">sql/engines/mysql.py:1311–1400</code>）。</p>
+          <p><span class="lbl lbl-build">自研</span></p>
+          <ul>
+            <li><b>免审后自动执行</b>：挂 <code class="path">sql_api/serializers.py:546–551</code> 或 <code class="path">ExecuteWorkflow.post</code>（<code class="path">sql_api/api_workflow.py:306</code>）。命中预发标签时置 <code class="path">workflow_review_pass</code> 并触发 <code class="path">async_task("sql.utils.execute_sql.execute", ...)</code>。</li>
+            <li><b>执行前钩子</b>（无现成插槽）：在 <code class="path">sql/utils/execute_sql.py:19 execute()</code> 开头插入 <code class="path">pre_check(workflow, sql)</code>，返回 <code>(pass, reason)</code>，不通过则置 <code class="path">workflow_exception</code> 并回写原因。</li>
+            <li><b>规则实现</b>（Grilling Q12）：钩子定位为<b>"goInception 之上的补充规则层"</b>——复用 goInception 的 parse 结果，只补"核心表 DELETE 黑名单""无 WHERE 判定"等待 goInception 不便配置的项。<b>不自研 sqlglot</b>，不新增解析依赖。</li>
+          </ul>
+          <p><span class="lbl lbl-fix">修正</span> 审计日志：复用 <code class="path">AuditEntry</code>（<code class="path">sql/audit_log.py</code>）/ <code class="path">WorkflowLog</code>（<code class="path">sql/models.py:511</code>），独立 <code class="path">staging_audit_log</code> 表非必需。实时反馈：纯 WSGI 下用 HTMX 轮询 / SSE（<code class="path">StreamingHttpResponse</code>），<b>不引入 channels</b>。</p>
+          <p><b>验收</b>：预发工单提交后 5s 内开始执行；<code class="path">TRUNCATE</code> 被钩子拦截并返回原因；预发库被误操作后可用备份恢复。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p4">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P4</span><h2>脱敏体系</h2><span class="verdict">大幅改写·5项增量</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd>Archery 已内置完整动态脱敏，在线查询已应用。缺口在导出、策略种类、白名单、失败行为。</dd>
+            <dt>Token</dt><dd><span class="tok">5万–9万</span></dd>
+          </dl>
+          <div class="diff">
+            <div class="old"><p class="h">原方案</p>自建 Django Middleware + 新规则表 + 5 种策略。</div>
+            <div class="new"><p class="h">修正</p>不建中间件、不建表。复用现有脱敏，做 5 项增量。</div>
+          </div>
+          <div class="premise">
+            <p class="pt">Grilling 修正 · Q6 + Q11 · 作用域边界</p>
+            <p>脱敏的"失败拦截"<b>只挂查询/导出路径</b>（<code class="path">sqlquery_service.py</code> / <code class="path">offlinedownload.py</code>，用户看数据的路径），<b>绝不阻断工单审批路径</b>——审批人需看 SQL 全文才能判断影响。白名单按<b>路径 × 角色</b>双维度：工单路径（提交人+审批人）明文，查询/导出路径全员脱敏、DBA 例外可明文排障；用现有 <code>Group</code>/<code>Permission</code>，<b>不新建角色</b>。</p>
+          </div>
+          <p style="margin-top:16px"><span class="lbl lbl-reuse">复用</span></p>
+          <div class="paths">
+            <code class="path">DataMaskingColumns / DataMaskingRules (sql/models.py:681, 712)</code>
+            <code class="path">data_masking.py 算法 (sql/utils/data_masking.py)</code>
+            <code class="path">query_masking() 引擎钩子 (sql/engines/__init__.py:229)</code>
+            <code class="path">在线查询应用点 (sql/services/sqlquery_service.py:107–140)</code>
+            <code class="path">Admin 管理界面 + QueryLog 审计 (sql/admin.py:345, sql/models.py:638)</code>
+          </div>
+          <p style="margin-top:14px"><span class="lbl lbl-build">自研·5项增量</span></p>
+          <ul>
+            <li><b>导出脱敏</b>（最大缺口）：<code class="path">sql/offlinedownload.py:110</code> 写文件前补一次 <code class="path">check_engine.query_masking(db_name, sql, results)</code>，约 10 行。</li>
+            <li><b>策略扩展</b>：在 <code class="path">data_masking.py:155 regex()</code> 分发，新增 hash / truncate / null；扩展 <code class="path">DataMaskingRules</code> 策略枚举。</li>
+            <li><b>白名单</b>：在 <code class="path">sqlquery_service.py:107</code> 前按路径×角色豁免（见上方作用域边界）。</li>
+            <li><b>失败默认严格</b>：改 <code class="path">sqlquery_service.py:118–125, 133–140</code>，宽松放行 → 默认拦截；但<b>仅作用于查询/导出路径</b>，不碰工单审批。</li>
+            <li><b>工单/日志脱敏</b>：工单详情、<code class="path">WorkflowLog</code>、<code class="path">execute_result</code> 显示前脱敏（复用同一规则集，但审批人/提交人路径豁免）。</li>
+          </ul>
+          <p><b>验收</b>：查询 <code class="path">users</code> 表 <code class="path">phone</code> 掩码；DBA 白名单看明文；导出 CSV 敏感列已脱敏；脱敏异常时拦截而非明文放行；工单审批不受脱敏失败阻断。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p5">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P5</span><h2>工单归档</h2><span class="verdict">概念需区分·自建</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd><code class="path">ArchiveConfig</code> / <code class="path">sql/archiver.py</code> 是"表数据归档"（WorkflowType=3），<b>≠</b>方案的"工单留档"。工单留档需自建。</dd>
+            <dt>Token</dt><dd><span class="tok">5万–8万</span>（原 7–12 万，grilling 砍倒排/OSS 后下调）</dd>
+          </dl>
+          <div class="diff">
+            <div class="old"><p class="h">原方案</p>Celery 定时任务；自建存储适配；REST API；倒排搜索。</div>
+            <div class="new"><p class="h">修正</p>Celery → <b>django-q2</b>；存储本地 + <b>LIKE</b> 搜索（砍倒排/OSS）；合规保留 <b>2 年</b>。</div>
+          </div>
+          <p style="margin-top:16px"><span class="lbl lbl-reuse">复用</span></p>
+          <div class="paths">
+            <code class="path">async_task + django-q Beat (非 Celery)</code>
+            <code class="path">DRF + drf-spectacular (sql_api/)</code>
+            <code class="path">WorkflowLog / AuditEntry 工单数据来源</code>
+          </div>
+          <p style="margin-top:14px"><span class="lbl lbl-build">自研</span></p>
+          <ul>
+            <li><b>归档模型</b>：<code class="path">workflow_archive</code> + migration（工单元数据 + SQL + 执行结果 + 审批链）。</li>
+            <li><b>定时归档任务</b>：django-q 扫 <code class="path">sql_workflow</code> 中"已关闭 > 24h"工单，序列化写入归档表 + 存储后端，标记原工单已归档。</li>
+            <li><b>存储</b>（Grilling Q13）：本地文件系统（<code class="path">/data/archives/YYYY/MM/</code>），<b>不深配 django_storages/OSS</b>——多团队非海量规模，一年内工单 < 10 万条，本地 + LIKE 够用。</li>
+            <li><b>REST API</b>：<code class="path">/api/v1/archives/</code> 列表/详情/下载（DRF ViewSet）。</li>
+            <li><b>CLI</b>：<code class="path">archery-archive</code>（click/typer），子命令 export/import/list/search/cleanup。</li>
+            <li><b>保留策略</b>（Grilling Q13）：合规保留 <b>2 年</b>；>2 年可选删（需二次确认）；冷数据 >1 年压缩为 <code>.tar.gz</code>。</li>
+          </ul>
+          <p><b>验收</b>：关闭工单 24h 后自动归档；CLI <code class="path">search "ALTER TABLE users"</code> 可检索；2 年内工单不清理。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p6">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P6</span><h2>前端 BS3→BS5.3 升级</h2><span class="verdict">换肤路线升级·大工程</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd>BS3.4.1+SB2+jQuery，44 模板/13,485 行内联 JS，视觉老旧。换肤预览（<code class="path">P6换肤预览.html</code>）后决定走 BS5 升级而非换肤——换肤只换皮不换骨，BS5 连组件骨架都现代化。</dd>
+            <dt>Token</dt><dd><span class="tok">50万–79万</span>（ST0–ST8，ST9 测试归 P8）</dd>
+          </dl>
+          <div class="diff">
+            <div class="old"><p class="h">原修正</p>P6 换肤：tokens.css + override.css 覆盖 BS3 选择器 + dark.css 逐组件暗色。</div>
+            <div class="new"><p class="h">变更</p>换肤路线废弃，改为 <b>BS3→BS5.3 全迁移 + Tabler 替 SB2</b>。子任务见 <code class="path">前端迁移子任务清单.md</code>（ST0–ST9），评估见 <code class="path">ARCHERY_BOOTSTRAP5_ASSESSMENT.html</code>。</div>
+          </div>
+          <div class="premise">
+            <p class="pt">PoC 已过 · 2026-08-29</p>
+            <p>bootstrap-table 1.23 × BS5.3 兼容（144 次/27 文件，调用写法不变）；bootstrap-select 1.14 × BS5 兼容（205 次/19 文件）。<code class="path">.tab('show')</code>/动态 modal/<code>data-bs-*</code> 需改 API；<code class="path">.button('loading')</code> 需自研替代。详见 <code class="path">PoC_bootstrap5_验证.html</code>。</p>
+          </div>
+          <p style="margin-top:16px"><span class="lbl lbl-build">子任务（ST0–ST9，配合 /clear 流程）</span></p>
+          <ul>
+            <li><b>ST0</b> Tabler×bsTable 共存 PoC · <b>ST1</b> base.html 重构 + BS5 基础设施 + 兼容层骨架（<code>archery-compat.css/js</code>、<code>ArcheryUI</code> 封装）</li>
+            <li><b>ST2</b> Tabler 替 SB Admin 2（省手搓 SB2 6–10 人日→3–5，<b>原生暗色</b>替代 dark.css）· <b>ST3</b> 全局旧类名 + data-bs 兼容</li>
+            <li><b>ST4</b> 组件升级（bsTable/selectpicker/fileinput/daterangepicker）· <b>ST5</b> 高风险组件替换（editable 移除/datetimepicker→flatpickr/switch→原生）</li>
+            <li><b>ST6</b> BS3 jQuery API 迁 BS5（.modal 52/.button 19/.tab 5）· <b>ST7</b> 高风险页面迁移（sqlquery 等 7 页，config.html 248 处旧类名手改）· <b>ST8</b> 剩余页面迁移</li>
+          </ul>
+          <p><span class="lbl lbl-fix">关键约束</span> config.html 248 处旧类名是<b>手写 HTML</b>（非 Django form 渲染），直接改模板不动 form 定义——<b>已经代码核实</b>：config.html 无 <code class="path">{{ form }}</code>，纯手写 + <code class="path">{{ config.x }}</code> 值渲染，评估报告 §2-E/§7 所称"Django 表单整体渲染、需动 form 定义"以本结论为准<b>推翻</b>；ace-init.js（382 行）在 vendor 目录但是自研，不可漏；逐页跑 JS 验证（无构建系统、内联 JS 易脚本中断）。</p>
+          <p><b>验收</b>：BS3 残留扫描为 0（data-toggle 非 table/glyphicon/panel/form-group/btn-default）；SQL 查询/审核/工单全流程业务行为不变；Chrome/Edge/Firefox/Android 回归通过。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p7">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P7</span><h2>HTMX 交互增强</h2><span class="verdict">可选·依赖 P6</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>现状</dt><dd>P6 BS5 升级让视觉现代化，但交互仍是服务端渲染 + jQuery 多页模式。HTMX 让关键写操作不整页刷新，是 BS5 之上的交互增量。</dd>
+            <dt>Token</dt><dd><span class="tok">5万–10万</span></dd>
+          </dl>
+          <p><span class="lbl lbl-build">依赖 P6</span> 必须在 P6（BS5 升级）完成后推进——HTMX 挂在 P0/ST1 加的 <code class="path">extra_js</code> block 与 BS5 环境上。</p>
+          <div class="diff">
+            <div class="old"><p class="h">原方案</p>列表筛选改 HTMX；每处改造保留无 JS 双路径降级。</div>
+            <div class="new"><p class="h">修正</p>列表已 AJAX；<b>降级只保留关键写操作</b>（审批/执行），其余 HTMX 单路径。</div>
+          </div>
+          <p style="margin-top:16px"><span class="lbl lbl-build">自研</span></p>
+          <ul>
+            <li><b>引入依赖</b>：新增 <code class="path">django-htmx</code> + <code class="path">htmx.min.js</code>（挂 P0 加的 <code class="path">extra_js</code> block）；CSRF 用 <code class="path">hx-headers</code>（现有 <code class="path">$.ajaxSetup</code> 对 HTMX 无效）。</li>
+            <li><b>详情审批改 HTMX</b>（核心）：<code class="path">detail.html:177/196/223</code> 的 <code class="path">&lt;form&gt;</code>（<code class="path">/passed/</code> <code class="path">/execute/</code> <code class="path">/cancel/</code>）改 <code class="path">hx-post</code>；视图 <code class="path">sql_workflow.py:238/441/289</code> 加 <code class="path">request.htmx</code> 分支返回 HTML 片段。现有接口是 JSON 契约，必须加片段分支。</li>
+            <li><b>状态轮询改 hx</b>：<code class="path">detail.html:927–967</code> 的 <code class="path">setTimeout</code> 同步 AJAX + reload 改为 <code class="path">hx-get</code> + <code class="path">hx-trigger="every 2s"</code>。</li>
+            <li><b>归档搜索</b>：<code class="path">hx-get</code> + <code class="path">keyup changed delay:300ms</code>。通知角标：<code class="path">hx-get</code> 轮询（<code class="path">base.html:51–63</code> 的 <code class="path">{{ todo }}</code>）。</li>
+            <li><b>降级</b>（Grilling Q14=C）：<b>仅审批/执行等关键写操作保留原生 <code>&lt;form&gt;</code> 降级</b>（HTMX 失败也能 POST，不卡死流程）；列表/搜索/轮询/角标 HTMX 单路径，坏了刷新即可。省一半降级代码。</li>
+          </ul>
+          <p><span class="lbl lbl-fix">修正</span> 不要引入 channels / WebSocket——纯 WSGI 部署，首期轮询/SSE 即可满足"3s 内更新"。</p>
+          <p><b>验收</b>：审批操作无整页刷新，按钮状态即时更新；执行状态实时反映；审批/执行在 HTMX 失败时仍可原生提交。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="p8">
+      <div class="phase">
+        <div class="phase-head"><span class="phase-tag">P8</span><h2>集成测试与上线</h2><span class="verdict">可行·标准工程</span></div>
+        <div class="phase-body">
+          <dl>
+            <dt>Token</dt><dd><span class="tok">8万–13万</span>（+前端回归 ST9）</dd>
+          </dl>
+          <p><span class="lbl lbl-build">自研</span> pytest 套件（覆盖 15 个核心用例：生产 DDL/DML 全流程、预发免审直通、钩子拦截、脱敏/白名单/导出脱敏、归档/CLI、HTMX、越权 403、并发 50 工单）；playwright E2E（复用 P0 基线快照）；CI/CD（lint + pytest + e2e + build + deploy + smoke + 手动门 + 灰度）；安全扫描（bandit + CSRF 校验含 HTMX 请求）；用户手册。</p>
+          <div class="premise">
+            <p class="pt">Grilling 修正 · Q16 · 覆盖率分母与性能专项</p>
+            <p>覆盖率 ≥ 90% 的分母 = <b>新增/改动代码</b>，不是全量（Archery 是大型遗留系统，全量覆盖率是无意义指标）。<b>性能专项（并发 50 工单、P99 < 2s）降为"上线后按需压测"</b>——内部工单工具 ROI 低，多团队预发未必有 50 并发工单，不占 P8 预算。</p>
+          </div>
+          <p><b>验收</b>：新增代码用例覆盖率 ≥ 90%；无高危漏洞；灰度 3 天无 P0/P1。</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section id="priority">
+      <h2>优先级重排</h2>
+      <p class="sect-intro">按"前端升级改造原则"（前端为主·后端配合 / 不做业务重构 / 渐进迁移 / 兼容层 / 前后端提交分离 / 业务不变为验收标准 / 先稳定 UI 再做后端重构）重排为 <b>Release 1 / Release 2</b> 两阶段发布，而非原方案的严格顺序。</p>
+
+      <h3>Release 1 · 前端主线（先稳定 UI）</h3>
+      <table>
+        <thead><tr><th>阶段</th><th>归类</th><th>原则依据</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>P0 修正与零行为变更重构</td><td>前端地基（必需配合）</td><td>1·3·7</td><td class="num">11–20万</td></tr>
+          <tr><td>P6 前端 BS3→BS5.3 升级</td><td>纯前端主线</td><td>1·3·4·5·6·7·8</td><td class="num">50–79万</td></tr>
+          <tr><td>P7 HTMX 交互增强（可选）</td><td>前端为主 + 后端视图加 <code class="path">request.htmx</code> 片段分支</td><td>1</td><td class="num">5–10万</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Release 1 期间后端<b>只做前端升级所必需的接口兼容、字段补充和 Bug 修复</b>（原则 1）；P2–P5 的后端业务改动一律不启动。</li>
+        <li>P8 的前端回归（ST9）随 P6 收尾先行，不阻塞 Release 1 上线。</li>
+        <li>Release 1 合计 <b>66–109 万 token</b>，交付一个 UI 现代化、业务行为不变的可上线版本。</li>
+      </ul>
+
+      <h3>Release 2 · 后端优化（以前端稳定为基线）</h3>
+      <table>
+        <thead><tr><th>阶段</th><th>归类</th><th>原则依据</th><th>Token</th></tr></thead>
+        <tbody>
+          <tr><td>P1 部署轻改</td><td>DevOps</td><td>—</td><td class="num">1.5–3万</td></tr>
+          <tr><td>P2 工单流程与审批链</td><td>后端·轻微（仅加字段+配置）</td><td>⚠原则2 边界内</td><td class="num">4–7万</td></tr>
+          <tr><td>P3 预发免审与执行前钩子</td><td>后端·业务重构</td><td>⚠原则2 边界内</td><td class="num">4–8万</td></tr>
+          <tr><td>P4 脱敏体系 5 项增量</td><td>后端·业务重构</td><td>⚠原则2 边界内</td><td class="num">5–9万</td></tr>
+          <tr><td>P5 工单归档新模块</td><td>后端·业务重构（独立可选）</td><td>⚠原则2 边界内</td><td class="num">5–8万</td></tr>
+          <tr><td>P8 集成测试与上线（整体）</td><td>跨端</td><td>7</td><td class="num">8–13万</td></tr>
+        </tbody>
+      </table>
+      <p><b>P2–P5 严守原则 2 边界</b>（不做业务重构 = 不重写引擎、不调整核心 SQL 审核/执行/Workflow/权限/模型，只做增量补强）：</p>
+      <ul>
+        <li>P2 仅给 <code class="path">SqlWorkflow</code> 加必填字段 + migration，审批链/执行窗口/通知/认证全部复用现有配置；</li>
+        <li>P3 复用 <code class="path">auto_review</code> 实现预发免审，只在 <code class="path">execute()</code> 插执行前钩子、复用 goInception parse，不自研 sqlglot；</li>
+        <li>P4 不建中间件不建表，在内置脱敏上做 5 项增量（导出脱敏、策略扩展、白名单、失败默认严格、工单/日志脱敏）；</li>
+        <li>P5 作为独立可选模块（<code class="path">workflow_archive</code> + django-q2 定时归档 + 本地存储/LIKE + REST API + CLI），不侵入核心工单流。</li>
+      </ul>
+      <p class="kv">Release 2 合计 <b>27.5–48 万 token</b>，全案合计 <b>95–157 万</b>不变。</p>
+
+      <h3>档位参考（原六档位，归入 Release 视角）</h3>
+      <table>
+        <thead><tr><th>档位</th><th>阶段</th><th>Release</th><th>理由</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lbl lbl-fix">前置</span></td><td>P0</td><td>R1</td><td>所有前端改造的地基；方案修正本身。</td></tr>
+          <tr><td><span class="lbl lbl-build">高价值补短板</span></td><td>P3 · P4</td><td>R2</td><td>预发免审+钩子、导出脱敏+白名单——真正补齐现有能力空白。</td></tr>
+          <tr><td><span class="lbl lbl-reuse">中·轻量</span></td><td>P1 · P2</td><td>R2</td><td>部署轻改；审批流多靠配置，写代码少。</td></tr>
+          <tr><td><span class="lbl lbl-build">前端主线·大工程</span></td><td>P6（→ST0–ST9）</td><td>R1</td><td>BS3→BS5 升级是独立大工程，按子任务清单推进。</td></tr>
+          <tr><td><span class="lbl lbl-fix">可选增量</span></td><td>P7</td><td>R1</td><td>HTMX 交互增强，依赖 P6 完成。</td></tr>
+          <tr><td><span class="lbl lbl-fix">锦上添花</span></td><td>P5 · P8</td><td>R2</td><td>归档 CLI、全量测试——非阻塞，可后置或与灰度并行。</td></tr>
+        </tbody>
+      </table>
+      <p class="kv">注：用户已确认<b>全 8 阶段都做</b>（Q1=A）、投入已批（Q4=A），Release 划分仅决定推进先后与分批节奏，不改变范围。</p>
+    </section>
+
+    <section id="tokens">
+      <h2>Token 消耗汇总</h2>
+      <p class="sect-intro">基于修正后的代码增量估算。grilling 后 48–87 万；<b>前端路线从换肤（6–12 万）升级为 BS3→BS5 全迁移（50–79 万）后，最新合计 95–157 万</b>。当前模型 <code class="path">glm-5.2[1m]</code>（1M 上下文），单次会话无法承载全部，须分阶段、分会话推进（P6 按 ST0–ST9 子任务 + /clear）。</p>
+      <table>
+        <thead><tr><th>阶段</th><th>原修正</th><th>最新</th><th>变化原因</th></tr></thead>
+        <tbody>
+          <tr><td>P0 修正与重构</td><td class="num">10–18万</td><td class="num">11–20万</td><td>+Playwright 基线</td></tr>
+          <tr><td>P1 部署</td><td class="num">1.5–3万</td><td class="num">1.5–3万</td><td>—</td></tr>
+          <tr><td>P2 审批流</td><td class="num">4–7万</td><td class="num">4–7万</td><td>—</td></tr>
+          <tr><td>P3 预发免审+钩子</td><td class="num">6–12万</td><td class="num">4–8万</td><td>砍 sqlglot，复用 goInception</td></tr>
+          <tr><td>P4 脱敏增量</td><td class="num">5–9万</td><td class="num">5–9万</td><td>作用域明确，持平</td></tr>
+          <tr><td>P5 工单归档</td><td class="num">7–12万</td><td class="num">5–8万</td><td>砍倒排/OSS，本地+LIKE</td></tr>
+          <tr><td>P6 前端 BS5 升级</td><td class="num">6–12万</td><td class="num"><b style="color:var(--accent)">50–79万</b></td><td>换肤→BS3→BS5.3 全迁移 + Tabler（ST0–ST8）</td></tr>
+          <tr><td>P7 HTMX</td><td class="num">5–10万</td><td class="num">5–10万</td><td>可选·依赖 P6，持平</td></tr>
+          <tr><td>P8 测试与上线</td><td class="num">6–12万</td><td class="num">8–13万</td><td>+前端回归（ST9）</td></tr>
+          <tr><td><b>合计</b></td><td class="num"><b>58–111万</b></td><td class="num"><b>95–157万</b></td><td>中位 <b>~120万</b></td></tr>
+        </tbody>
+      </table>
+      <p class="kv">现实区间：顺利下限约 <b>95 万</b>；中位约 <b>120 万</b>；若联调返工多、需求变更，上限可至 <b>170–200 万</b>。P6 是大头（50–79 万），按 ST0–ST9 分会话推进可控制单次上下文。</p>
+    </section>
+
+    <section id="risk">
+      <h2>风险与回滚</h2>
+      <table>
+        <thead><tr><th>风险</th><th>缓解</th><th>回滚</th></tr></thead>
+        <tbody>
+          <tr><td>脱敏规则误配致数据不可读</td><td>白名单兜底 + 规则变更走审批</td><td>关闭脱敏开关 <code class="path">data_masking</code></td></tr>
+          <tr><td>预发免审被滥用 / 钩子漏判炸库</td><td>执行前钩子 + 审计日志 + <b>备份恢复链路兜底</b></td><td>摘除预发标签恢复审批；用备份重灌预发库</td></tr>
+          <tr><td><b>BS5 迁移致前端回归</b></td><td>逐页跑 JS 验证 + Playwright 基线 + ST9 残留扫描归零</td><td>git 回退该 ST；ST1 保留旧 vendor 可切回 BS3</td></tr>
+          <tr><td>bootstrap-table × BS5 兼容意外</td><td>PoC 已过（144 次/27 文件）；ST0 共存 PoC 前置</td><td>该组件页暂缓，用兼容层兜底</td></tr>
+          <tr><td>HTMX 与原生 JS 冲突</td><td>关键写操作保留原生 form 降级；依赖 P6 完成</td><td>移除 <code class="path">hx-*</code> 属性，回原生提交</td></tr>
+          <tr><td>base.html 重构引入回归</td><td>P0 零行为变更 + <b>Playwright 基线快照对比</b></td><td>git 回退该次重构</td></tr>
+          <tr><td>脱敏失败拦截误伤工单审批</td><td>失败拦截只挂查询/导出路径，不碰审批</td><td>临时关闭失败严格模式</td></tr>
+          <tr><td>fork 不升级致安全补丁缺失</td><td>近期不升级但可装卸 app + 模板覆盖保留缓冲</td><td>必要时 rebase 到新版</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule">
+
+    <section id="grilling">
+      <h2>Grilling 决策附录</h2>
+      <p class="sect-intro">本方案已经过 grilling 压力测试。16 项决策落定、10 处修正回写正文。下表为决策树，供评审与动工溯源。</p>
+
+      <h3>根层 · 范围与姿态</h3>
+      <table>
+        <thead><tr><th>决策</th><th>选择</th><th>关键含义</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 必要性</td><td>全 8 阶段都做</td><td>范围不收缩，仅决定推进先后</td></tr>
+          <tr><td>Q2 侵入</td><td>最小侵入</td><td>优先替换缝/配置/覆盖，挂接点可写核心（Q10 折中）</td></tr>
+          <tr><td>Q3 预发</td><td>独立实例·多团队高频</td><td>P3 自动化值得做</td></tr>
+          <tr><td>Q4 投入</td><td>已批·一次性推进</td><td>不必分批立项</td></tr>
+        </tbody>
+      </table>
+
+      <h3>第二层 · 安全与地基</h3>
+      <table>
+        <thead><tr><th>决策</th><th>选择</th><th>关键含义</th></tr></thead>
+        <tbody>
+          <tr><td>Q5 预发自动执行</td><td>全自动无回头</td><td>前提：预发可重建（Q9 兜底）</td></tr>
+          <tr><td>Q6 脱敏 vs 审批</td><td>C+A</td><td>失败拦截只作用查询/导出；审批人白名单</td></tr>
+          <tr><td>Q7 P0 保障</td><td>Playwright 基线快照</td><td>重构前后对比，P8 可复用</td></tr>
+          <tr><td>Q8 fork 维护</td><td>→Q10 折中</td><td>可装卸 app + 模板覆盖，但近期不升级</td></tr>
+        </tbody>
+      </table>
+
+      <h3>第三层 · 实现边界</h3>
+      <table>
+        <thead><tr><th>决策</th><th>选择</th><th>关键含义</th></tr></thead>
+        <tbody>
+          <tr><td>Q9 预发恢复</td><td>备份恢复/重灌</td><td>Q5=A 成立的前提，已写进 P3</td></tr>
+          <tr><td>Q10 不升级取舍</td><td>折中</td><td>base.html 直接改、挂接点写核心；模板仍用覆盖</td></tr>
+          <tr><td>Q11 白名单</td><td>路径×角色</td><td>提交人+审批人明文，DBA 排障明文，不建角色</td></tr>
+          <tr><td>Q12 钩子规则</td><td>复用 goInception</td><td>砍自研 sqlglot，P3 降 token</td></tr>
+        </tbody>
+      </table>
+
+      <h3>第四层 · 收口</h3>
+      <table>
+        <thead><tr><th>决策</th><th>选择</th><th>关键含义</th></tr></thead>
+        <tbody>
+          <tr><td>Q13 归档保留</td><td>合规 2 年·本地·LIKE</td><td>砍倒排/OSS，P5 降 token</td></tr>
+          <tr><td>Q14 HTMX 降级</td><td>仅关键写操作</td><td>省一半降级代码</td></tr>
+          <tr><td>Q15 换肤</td><td>含暗色</td><td>P6 重估 6–12 万 <b>→ 后升级 BS5 全迁移 50–79 万（见后记）</b></td></tr>
+          <tr><td>Q16 测试</td><td>新增代码≥90%</td><td>性能专项按需，P8 微降</td></tr>
+        </tbody>
+      </table>
+
+      <h3>10 处回写正文的修正</h3>
+      <ul>
+        <li><b>Q5</b>：全自动无回头前提（预发可重建）写入 P3。</li>
+        <li><b>Q6</b>：脱敏作用域 vs 审批作用域显式切开（P4）。</li>
+        <li><b>Q7</b>：P0 增 Playwright 基线快照，token +1–2 万。</li>
+        <li><b>Q10</b>：近期不升级，放松最小侵入纪律，模板换肤仍用覆盖。</li>
+        <li><b>Q11</b>：白名单边界 = 路径×角色，不建角色（P4）。</li>
+        <li><b>Q12</b>：砍自研 sqlglot，钩子复用 goInception（P3）。</li>
+        <li><b>Q13</b>：保留 2 年 + 本地 + LIKE，砍倒排/OSS（P5）。</li>
+        <li><b>Q14</b>：降级只保留审批/执行等关键写操作（P7）。</li>
+        <li><b>Q15</b>：暗色保留，P6 重估 6–12 万。</li>
+        <li><b>Q16</b>：覆盖率分母=新增代码，性能专项按需（P8）。</li>
+      </ul>
+      <div class="premise" style="margin-top:18px">
+        <p class="pt">后记 · 前端路线变更（2026-08-29）</p>
+        <p>grilling 后，经换肤预览评估（<code class="path">P6换肤预览.html</code>）与 BS5 兼容 PoC（<code class="path">PoC_bootstrap5_验证.html</code>），P6 从"BS3 换肤"升级为 <b>BS3→BS5.3 全迁移 + Tabler 替 SB2</b>。<b>Q15 的"暗色 dark.css 逐组件覆盖"被 Tabler 原生暗色取代</b>；P6 token 从 6–12 万升至 50–79 万（ST0–ST8）；P7 HTMX 改为依赖 P6 的可选增量。详见 P6 卡片与 <code class="path">前端迁移子任务清单.md</code> / <code class="path">ARCHERY_BOOTSTRAP5_ASSESSMENT.html</code>。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Archery 二开修正方案 · 基于 1.14.0 真实架构 · 已通过 grilling 压力测试</span>
+    <span>落点行号引自 2026-08-28 代码核实，动工前请再校验</span>
+  </div>
+</footer>
