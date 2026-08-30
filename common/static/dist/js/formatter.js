@@ -23,37 +23,37 @@ workflow_status = {
 
 function sqlworkflowStatus_formatter(value) {
     if (value === "workflow_finish") {
-        return "<span class=\"label label-success\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-success\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_abort") {
-        return "<span class=\"label label-default\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-secondary\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_manreviewing") {
-        return "<span class=\"label label-info\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-info\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_review_pass") {
-        return "<span class=\"label label-warning\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-warning\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_timingtask") {
-        return "<span class=\"label label-warning\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-warning\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_queuing") {
-        return "<span class=\"label label-info \">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-info \">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_executing") {
-        return "<span class=\"label label-primary\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-primary\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_autoreviewwrong") {
-        return "<span class=\"label label-danger\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-danger\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_exception") {
-        return "<span class=\"label label-danger\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-danger\">" + gettext(value) + "</span>"
     }
     else if (value === "workflow_finish_manual") {
-        return "<span class=\"label label-success\">" + gettext(value) + "</span>"
+        return "<span class=\"badge text-bg-success\">" + gettext(value) + "</span>"
     }
     else {
-        return "<span class=\"label label-danger\">" + "未知状态" + "</span>"
+        return "<span class=\"badge text-bg-danger\">" + "未知状态" + "</span>"
     }
 }
 
@@ -82,18 +82,18 @@ function workflow_status_formatter(value) {
         value = parseInt(value, 10);
     }
     if (value === workflow_status.audit_wait) {
-        return "<span class='label label-info'>" + workflow_status.audit_wait_display + " </span>"
+        return "<span class='badge text-bg-info'>" + workflow_status.audit_wait_display + " </span>"
     }
     else if (value === workflow_status.audit_success) {
-        return "<span class='label label-success'> " + workflow_status.audit_success_display + " </span>"
+        return "<span class='badge text-bg-success'> " + workflow_status.audit_success_display + " </span>"
     }
     else if (value === workflow_status.audit_reject) {
-        return "<span class='label label-danger'>" + workflow_status.audit_reject_display + " </span>"
+        return "<span class='badge text-bg-danger'>" + workflow_status.audit_reject_display + " </span>"
     }
     else if (value === workflow_status.audit_abort) {
-        return "<span class='label label-default'>" + workflow_status.audit_abort_display + " </span>"
+        return "<span class='badge text-bg-secondary'>" + workflow_status.audit_abort_display + " </span>"
     }
     else {
-        return "<span class=\"label label-danger\">" + '未知状态' + "</span>"
+        return "<span class=\"badge text-bg-danger\">" + '未知状态' + "</span>"
     }
 }

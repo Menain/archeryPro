@@ -160,18 +160,18 @@
 {% endblock content %}
 {% block js %}
     {% load static %}
-    <link href="{% static 'bootstrap-fileinput/css/fileinput.min.css' %}" rel="stylesheet">
-    <link href="{% static 'daterangepicker/css/daterangepicker.css' %}" rel="stylesheet" type="text/css"/>
+    <link href="{% static 'bs5/bootstrap-fileinput/css/fileinput.min.css' %}" rel="stylesheet">
+    <link href="{% static 'bs5/daterangepicker/daterangepicker.css' %}" rel="stylesheet" type="text/css"/>
     <script src="{% static 'ace/ace.js' %}"></script>
     <script src="{% static 'ace/ext-language_tools.js' %}"></script>
     <script src="{% static 'ace/mode-mysql.js' %}"></script>
     <script src="{% static 'ace/theme-github.js' %}"></script>
     <script src="{% static 'ace/snippets/mysql.js' %}"></script>
     <script src="{% static 'ace/ace-init.js' %}"></script>
-    <script src="{% static 'bootstrap-fileinput/js/fileinput.min.js' %}"></script>
-    <script src="{% static 'bootstrap-fileinput/js/locales/zh.js' %}"></script>
-    <script src="{% static 'daterangepicker/js/moment.min.js' %}"></script>
-    <script src="{% static 'daterangepicker/js/daterangepicker.js' %}"></script>
+    <script src="{% static 'bs5/bootstrap-fileinput/js/fileinput.min.js' %}"></script>
+    <script src="{% static 'bs5/bootstrap-fileinput/js/locales/zh.js' %}"></script>
+    <script src="{% static 'bs5/daterangepicker/moment.min.js' %}"></script>
+    <script src="{% static 'bs5/daterangepicker/daterangepicker.min.js' %}"></script>
     <script>
         var my2sqlSubmitState = {
             pending: sessionStorage.getItem('my2sqlSubmitPending') === 'true',

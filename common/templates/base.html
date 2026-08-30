@@ -416,8 +416,11 @@
     // https://github.com/twbs/bootstrap/issues/11037#issuecomment-274870381
     $('.table-responsive').on('shown.bs.dropdown', function (e) {
         var t = $(this),
-            m = $(e.target).find('.dropdown-menu'),
-            tb = t.offset().top + t.height(),
+            m = $(e.target).find('.dropdown-menu');
+        // ST4: e.target 内无 .dropdown-menu（如 bsTable export 扩展的 dropdown）时跳过定位，
+        // 避免 m.offset() 读 undefined 报错（export 导出功能不受影响）
+        if (!m.length) return;
+        var tb = t.offset().top + t.height(),
             mb = m.offset().top + m.outerHeight(true),
             d = 20; // Space for shadow + scrollbar.
         if (t[0].scrollWidth > t.innerWidth()) {
