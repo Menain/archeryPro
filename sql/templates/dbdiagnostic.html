@@ -803,7 +803,7 @@
                                 $("#request_params").val(result);
                                 $("#kill_sql").text(result);
                                 //打开对话框
-                                $("#killComfirm").modal();
+                                ArcheryUI.modal('killComfirm').show();
                             } else {
                                 alert(data.msg);
                             }

@@ -2,7 +2,7 @@
  * archery-compat.js — BS3→BS5 迁移兼容层（Release 1 · ST1 骨架）
  *
  * 两部分：
- *   1) window.ArcheryUI —— BS5 原生封装（modal/tooltip/toast/tab），供 ST6 调用点迁移使用。
+ *   1) window.ArcheryUI —— BS5 原生封装（modal/tooltip/toast/tab + setLoading/resetLoading 自研 button loading），供 ST6 调用点迁移使用。
  *   2) BS3 jQuery 插件 shim —— 把 $.fn.modal / $.fn.tooltip / $.fn.tab / $.fn.dropdown
  *      转发到 BS5 原生实例，让 base.html 现有 8 次 .modal() 等 BS3 写法在 BS5 下不崩
  *      （BS5 移除了 jQuery 插件）。ST6 逐步清理调用点后收缩本 shim。
@@ -41,6 +41,36 @@
     // ArcheryUI.tab('#nav-tabs a:last-child') -> bootstrap.Tab 实例
     tab: function (el) {
       return bootstrap.Tab.getOrCreateInstance(toNode(el));
+    },
+    // ArcheryUI.setLoading(btn[, text]) —— 替代 BS5 移除的 .button('loading')
+    //   btn: DOM 元素（非 jQuery 对象）；text: 可选文案，缺省读 data-loading-text，再缺省仅禁用不换文案
+    //   记录原 innerHTML + 原 disabled 供 resetLoading 还原（复刻 BS3 reset 语义，不无脑放开 disabled）
+    setLoading: function (btn, text) {
+      if (!btn) { return; }
+      if (btn.dataset.loadingOldHtml === undefined) {
+        btn.dataset.loadingOldHtml = btn.innerHTML;
+        btn.dataset.loadingOldDisabled = btn.disabled ? '1' : '0';
+      }
+      btn.disabled = true;
+      btn.classList.add('disabled');
+      var loadingText = text || btn.dataset.loadingText;
+      if (loadingText) {
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>' + loadingText;
+      }
+    },
+    // ArcheryUI.resetLoading(btn) —— 替代 .button('reset')，还原 setLoading 前状态
+    resetLoading: function (btn) {
+      if (!btn) { return; }
+      if (btn.dataset.loadingOldHtml !== undefined) {
+        btn.innerHTML = btn.dataset.loadingOldHtml;
+        btn.disabled = btn.dataset.loadingOldDisabled === '1';
+        btn.classList.toggle('disabled', btn.dataset.loadingOldDisabled === '1');
+        delete btn.dataset.loadingOldHtml;
+        delete btn.dataset.loadingOldDisabled;
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('disabled');
+      }
     }
   };
 

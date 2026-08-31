@@ -599,10 +599,10 @@
                     }
                 ),
                 beforeSend: function (xhr) {
-                    $('#btn-submitsql').button('loading')
+                    ArcheryUI.setLoading(document.getElementById('btn-submitsql'))
                 },
                 complete: function () {
-                    $('#btn-submitsql').button('reset')
+                    ArcheryUI.resetLoading(document.getElementById('btn-submitsql'))
                     editor.container.style.pointerEvents = "auto";
                     editor.container.style.opacity = 1;
                 },

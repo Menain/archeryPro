@@ -122,10 +122,11 @@
             var isRollback = window.location.pathname.indexOf("rollback");
             if (isRollback != -1) {
                 $("#btnSubmitRollback").click(function () {
-                    $(this).button('loading').delay(2500).queue(function () {
-                        $(this).button('reset');
-                        $(this).dequeue();
-                    });
+                    var self = this;
+                    ArcheryUI.setLoading(self);
+                    setTimeout(function () {
+                        ArcheryUI.resetLoading(self);
+                    }, 2500);
                     var editWorkflowNname = "{{ rollback_workflow_name }}";
                     var editGroup = "{{ workflow_detail.group_name }}";
                     var editClustername = "{{ workflow_detail.instance.instance_name }}";

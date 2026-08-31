@@ -354,7 +354,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#modal-create-database').modal('hide');
+                            ArcheryUI.modal('modal-create-database').hide();
                             $("#modal-create-database input").val("");
                             database_list()
                         } else {
@@ -379,7 +379,7 @@
             $("#edit_owner").val(owner);
             $("#edit_owner").selectpicker('refresh');
             $("#edit_remark").val(remark);
-            $('#modal-edit-database').modal('show');
+            ArcheryUI.modal('modal-edit-database').show();
 
             //变更用户权限
             $("#btnEditDb").unbind("click").click(function () {
@@ -397,7 +397,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#modal-edit-database').modal('hide');
+                            ArcheryUI.modal('modal-edit-database').hide();
                             $("#modal-edit-database input").val("");
                             database_list()
                         } else {

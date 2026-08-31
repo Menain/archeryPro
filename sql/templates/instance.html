@@ -228,7 +228,7 @@
                     }
                 }
             });
-            $("#deleteBinlog").modal('show');
+            ArcheryUI.modal('deleteBinlog').show();
             $("#cleanLogBtn").unbind("click").click(function () {
                 $.ajax({
                     type: "post",

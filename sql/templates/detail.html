@@ -539,10 +539,10 @@
 
         // 按钮禁用
         function loading(obj) {
-            $(obj).button('loading').delay(2500).queue(function () {
-                $(obj).button('reset');
-                $(obj).dequeue();
-            });
+            ArcheryUI.setLoading(obj);
+            setTimeout(function () {
+                ArcheryUI.resetLoading(obj);
+            }, 2500);
         }
     </script>
     <!--表格初始化 -->
@@ -846,7 +846,7 @@
                 }],
                 onLoadSuccess: function () {
                     $("#osc-toolbar").show();
-                    $('#osc_percent').modal('show');
+                    ArcheryUI.modal('osc_percent').show();
                 },
                 onLoadError: onLoadErrorCallback,
             });

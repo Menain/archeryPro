@@ -128,7 +128,7 @@
             success: function (data) {
                 result = data
                 if (data.status === 0) {
-                    $("#2fa").modal('hide');
+                    ArcheryUI.modal('2fa').hide();
                 } else {
                     alert(data.msg);
                 }
@@ -156,7 +156,7 @@
             success: function (data) {
                 if (data.status === 0) {
                     alert("已开启两步验证！");
-                    $("#2fa-auth").modal("hide");
+                    ArcheryUI.modal('2fa-auth').hide();
                 } else {
                     alert(data.msg)
                 }
@@ -239,7 +239,7 @@
     })
 
     $("#2fa-menu").click(function () {
-        $("#2fa").modal('show');
+        ArcheryUI.modal('2fa').show();
     })
 
     $("#binding").click(function () {
@@ -272,7 +272,7 @@
         $("#passwd").val('');
         let isAuthenticated = auth('{{ user.username }}', password);
         if (isAuthenticated) {
-            $("#passwd-auth").modal("hide");
+            ArcheryUI.modal('passwd-auth').hide();
             if (enable === 'false') {
                 let data = twofa(enable, auth_type);
                 if (data.status === 0) {
@@ -282,7 +282,7 @@
                 }
             } else {
                 if (auth_type === 'sms') {
-                    $("#2fa-auth").modal("show");
+                    ArcheryUI.modal('2fa-auth').show();
                 } else {
                     let data = twofa(enable, auth_type);
                     if (data.status === 0) {
@@ -291,7 +291,7 @@
                                 $("#qrcode-img").attr("key", key)
                                 $("#qrcode-img").attr("src", "/user/qrcode/" + key)
                             }
-                            $("#2fa-auth").modal("show");
+                            ArcheryUI.modal('2fa-auth').show();
                     } else {
                         alert(data.msg)
                     }
@@ -365,8 +365,8 @@
             $("#auth_type").val($(this).attr('auth_type'));
             $("#auth_type").trigger('change');
             $("#enable").val(state);
-            $("#2fa").modal("hide");
-            $("#passwd-auth").modal("show");
+            ArcheryUI.modal('2fa').hide();
+            ArcheryUI.modal('passwd-auth').show();
             if (state) {
                 $(this).val(true);
             } else {

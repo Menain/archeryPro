@@ -951,7 +951,7 @@
 
 
                         //console.log("desc_rows" ,result['desc']['rows'])
-                        $('#showModal').modal('show');
+                        ArcheryUI.modal('showModal').show();
                     } else {
                         alert(data.msg);
                     }
@@ -1115,7 +1115,7 @@
                             locale: 'zh-CN'
                         });
                         renderSqlToPre('#view_definition_sql', result['view_definition']);
-                        $('#showModal').modal('show');
+                        ArcheryUI.modal('showModal').show();
                     } else {
                         alert(data.msg);
                     }
@@ -1155,7 +1155,7 @@
                         $('#trigger_created').text(mp['created'] || '');
                         $('#trigger_sql_mode').text(mp['sql_mode'] || '');
                         renderSqlToPre('#trigger_action_statement', mp['action_statement']);
-                        $('#showModal').modal('show');
+                        ArcheryUI.modal('showModal').show();
                     } else {
                         alert(data.msg);
                     }
@@ -1219,7 +1219,7 @@
                         $('#proc_sql_mode').text(mp['sql_mode'] || '');
                         $('#proc_routine_comment').text(mp['routine_comment'] || '');
                         renderSqlToPre('#proc_create_sql', extractCreateSqlText(result['create_sql']));
-                        $('#showModal').modal('show');
+                        ArcheryUI.modal('showModal').show();
                     } else {
                         alert(data.msg);
                     }
@@ -1260,7 +1260,7 @@
                         $('#func_sql_mode').text(mp['sql_mode'] || '');
                         $('#func_routine_comment').text(mp['routine_comment'] || '');
                         renderSqlToPre('#func_create_sql', extractCreateSqlText(result['create_sql']));
-                        $('#showModal').modal('show');
+                        ArcheryUI.modal('showModal').show();
                     } else {
                         alert(data.msg);
                     }
@@ -1309,7 +1309,7 @@
                         $('#event_on_completion').text(mp['on_completion'] || '');
                         $('#event_event_comment').text(mp['event_comment'] || '');
                         renderSqlToPre('#event_create_sql', extractCreateSqlText(result['create_sql']));
-                        $('#showModal').modal('show');
+                        ArcheryUI.modal('showModal').show();
                     } else {
                         alert(data.msg);
                     }

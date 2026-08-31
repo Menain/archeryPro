@@ -561,7 +561,7 @@
                 },
                 success: function (data) {
                     if (data.status === 0) {
-                        $('#apply').modal('hide');
+                        ArcheryUI.modal('apply').hide();
                         location.href = '/archive/'
                     } else {
                         alert(data.msg)
@@ -589,7 +589,7 @@
                 },
                 success: function (data) {
                     //初始化table
-                    $('#logs').modal('show');
+                    ArcheryUI.modal('logs').show();
                     $('#log-list').bootstrapTable('destroy').bootstrapTable({
                         escape: true,
                         striped: true,                      //是否显示行间隔色

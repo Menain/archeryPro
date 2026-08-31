@@ -263,7 +263,7 @@
         $(function () {
             $('#slowsql-list').on('click-row.bs.table', function (e, row, element) {
                 sessionStorage.setItem('SQLId', row.SQLId);
-                $('#nav-tabs a[href="#slowsqlinfo"]').tab('show')
+                ArcheryUI.tab('#nav-tabs a[href="#slowsqlinfo"]').show()
             });
         });
 

@@ -156,10 +156,10 @@
     <script>
         // 按钮禁用
         function loading(obj) {
-            $(obj).button('loading').delay(2500).queue(function () {
-                $(obj).button('reset');
-                $(obj).dequeue();
-            });
+            ArcheryUI.setLoading(obj);
+            setTimeout(function () {
+                ArcheryUI.resetLoading(obj);
+            }, 2500);
         }
 
         // 校验备注
@@ -168,10 +168,11 @@
             $("#audit_remark").val($("#remark").val());
             var formCancel = $("#form-cancel");
             if ($("#audit_remark").val()) {
-                $(this).button('loading').delay(2500).queue(function () {
-                    $(this).button('reset');
-                    $(this).dequeue();
-                });
+                var self = this;
+                ArcheryUI.setLoading(self);
+                setTimeout(function () {
+                    ArcheryUI.resetLoading(self);
+                }, 2500);
                 formCancel.submit();
             } else {
                 alert('请填写审核备注')

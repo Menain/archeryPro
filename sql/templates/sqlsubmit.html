@@ -494,7 +494,7 @@
                 $("#CheckWarningCount").text(CheckWarningCount);
                 $("#CheckErrorCount").text(CheckErrorCount);
                 if (CheckWarningCount > 0 || CheckErrorCount > 0) {
-                    $('#submitConfirm').modal('show');
+                    ArcheryUI.modal('submitConfirm').show();
                 } else {
                     sqlSubmit()
                 }
@@ -519,10 +519,10 @@
                     db_name: $("#db_name").val()
                 }),
                 beforeSend: function (xhr) {
-                    $('#btn-autoreview').button('loading')
+                    ArcheryUI.setLoading(document.getElementById('btn-autoreview'))
                 },
                 complete: function () {
-                    $('#btn-autoreview').button('reset')
+                    ArcheryUI.resetLoading(document.getElementById('btn-autoreview'))
                 },
                 success: function (data) {
                     var result = data;
@@ -636,7 +636,8 @@
                     sessionStorage.setItem('CheckWarningCount', result.warning_count);
                     sessionStorage.setItem('CheckErrorCount', result.error_count);
                     $("#inception-result").show();
-                    $('#btn-submitsql').button('reset').removeClass('disabled').prop("disabled", false);
+                    ArcheryUI.resetLoading(document.getElementById('btn-submitsql'));
+                    $('#btn-submitsql').removeClass('disabled').prop("disabled", false);
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     if (XMLHttpRequest.responseJSON) {
@@ -675,10 +676,10 @@
                     }
                 ),
                 beforeSend: function (xhr) {
-                    $('#btn-submitsql').button('loading')
+                    ArcheryUI.setLoading(document.getElementById('btn-submitsql'))
                 },
                 complete: function () {
-                    $('#btn-submitsql').button('reset')
+                    ArcheryUI.resetLoading(document.getElementById('btn-submitsql'))
                 },
                 success: function (data) {
                     window.location.href = "/detail/"+ data.workflow_id

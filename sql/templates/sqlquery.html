@@ -453,7 +453,7 @@
                     },
                     complete: function () {
                         $("#sql-log").bootstrapTable('refresh');
-                        $("#favorite").modal('hide');
+                        ArcheryUI.modal('favorite').hide();
                         $("#alias").val('')
                     },
                     success: function (data) {
@@ -559,19 +559,19 @@
             var href_a = document.createElement("a"); //创建li中的链接a
             href_a.setAttribute("href", "#redis_help");
             href_a.setAttribute("role", "tab");
-            href_a.setAttribute("data-toggle", "tab");
+            href_a.setAttribute("data-bs-toggle", "tab");
             href_a.innerHTML = "Redis帮助文档"; //链接显示文本（相当于标签标题）
             li.appendChild(href_a);//将a添加到li
 
             $("#nav-tabs").prepend(li);//li添加到ul
-            $("#nav-tabs a:first").tab('show')
+            ArcheryUI.tab('#nav-tabs li:first-child a').show()
         }
 
         // 删除redis帮助页
         function redis_help_tab_remove() {
             $("#redis_help_tab").remove();
             //激活最后一个tab
-            $("#nav-tabs a:last").tab('show');
+            ArcheryUI.tab('#nav-tabs li:last-child a').show();
         }
 
         //添加执行结果页面
@@ -586,7 +586,7 @@
             var href_a = document.createElement("a"); //创建li中的链接a
             href_a.setAttribute("href", "#sqlquery_result" + (Number(tab_number) + 1));
             href_a.setAttribute("role", "tab");
-            href_a.setAttribute("data-toggle", "tab");
+            href_a.setAttribute("data-bs-toggle", "tab");
             if (tab_title) {
                 href_a.innerHTML = tab_title; //链接显示文本（相当于标签标题）
             } else {
@@ -623,7 +623,7 @@
             $("#tab-content").append(div);//div添加到div
 
             //激活添加的tab
-            $("#nav-tabs a:last").tab('show')
+            ArcheryUI.tab('#nav-tabs li:last-child a').show()
 
         }
 
@@ -644,7 +644,7 @@
                     $("#" + 'sqlquery_result' + n).remove();
 
                     //激活最后一个tab
-                    $("#nav-tabs a:last").tab('show');
+                    ArcheryUI.tab('#nav-tabs li:last-child a').show();
                     sessionStorage.setItem('tab_num', Number(tab_number) - 1);
                     //页面只剩下最后一个查询tab，则激活历史查询页
                 }

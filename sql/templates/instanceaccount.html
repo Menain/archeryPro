@@ -1063,7 +1063,7 @@
                 $("#db-name1-row").show();
                 $("#host-row").hide();
             }
-            $("#create-account").modal('show');
+            ArcheryUI.modal('create-account').show();
         }
 
         //权限切换
@@ -1541,7 +1541,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#create-account').modal('hide');
+                            ArcheryUI.modal('create-account').hide();
                             $("#create-account input").val("");
                             user_list()
                         } else {
@@ -1583,7 +1583,7 @@
             $("#edit-user").val(user);
             $("#edit-host").val(host);
             $("#edit-remark").val(remark);
-            $("#edit-account").modal('show');
+            ArcheryUI.modal('edit-account').show();
 
             //变更密码
             $("#resetEditBtn").unbind("click").click(function () {
@@ -1605,7 +1605,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#edit-account').modal('hide');
+                            ArcheryUI.modal('edit-account').hide();
                             $("#edit-account input").val("");
                             user_list()
                         } else {
@@ -1640,7 +1640,7 @@
                 $("#db-roles").val(row_data['roles']);
                 $("#db-roles").selectpicker('render').selectpicker('refresh');
             }
-            $("#grants-modal").modal('show');
+            ArcheryUI.modal('grants-modal').show();
 
             //变更账号权限
             $("#grantsBtn").unbind("click").click(function () {
@@ -1716,7 +1716,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#grants-modal').modal('hide');
+                            ArcheryUI.modal('grants-modal').hide();
                             $(":checkbox").each(function () {
                                 this.checked = false
                             });
@@ -1752,7 +1752,7 @@
                 $("#reset-user").text(db_name_user);
             }
 
-            $("#reset-pwd").modal('show');
+            ArcheryUI.modal('reset-pwd').show();
 
             //变更密码
             $("#resetPwdBtn").unbind("click").click(function () {
@@ -1770,7 +1770,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#reset-pwd').modal('hide');
+                            ArcheryUI.modal('reset-pwd').hide();
                             $("#reset-pwd input").val("");
                             user_list()
                         } else {
@@ -1792,7 +1792,7 @@
             $("#lock-user").text(user_host);
             $("#lock-title").text(operation + "账号")
             $("#lock-text").text("确认" + operation + "该账号？")
-            $("#lock-account").modal('show');
+            ArcheryUI.modal('lock-account').show();
 
             $("#lockBtn").unbind("click").click(function () {
                 $.ajax({
@@ -1808,7 +1808,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#lock-account').modal('hide');
+                            ArcheryUI.modal('lock-account').hide();
                             user_list()
                         } else {
                             alert(data.msg);
@@ -1837,7 +1837,7 @@
                 $("#delete-user").text(db_name_user);
             }
 
-            $("#delete-account").modal('show');
+            ArcheryUI.modal('delete-account').show();
 
             $("#deleteBtn").unbind("click").click(function () {
                 $.ajax({
@@ -1852,7 +1852,7 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#delete-account').modal('hide');
+                            ArcheryUI.modal('delete-account').hide();
                             user_list()
                         } else {
                             alert(data.msg);

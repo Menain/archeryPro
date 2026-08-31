@@ -172,7 +172,7 @@
                     },
                     success: function (data) {
                         if (data.status == 0) {
-                            $('#auditConfim').modal('hide');
+                            ArcheryUI.modal('auditConfim').hide();
                             location.href = '/workflow/'
                         }
                         else {

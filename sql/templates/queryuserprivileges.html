@@ -304,7 +304,7 @@
             $('#batch_modify_info').text('已选择 ' + ids.length + ' 条权限记录');
             $('#batch_limit_num').val('');
             $('#batch_valid_date').val('');
-            $('#batch_modify_privileges').modal('show');
+            ArcheryUI.modal('batch_modify_privileges').show();
         }
 
         //准备批量删除
@@ -312,7 +312,7 @@
             var ids = getSelectedIds();
             if (ids.length === 0) { return; }
             $('#batch_delete_info').text('已选择 ' + ids.length + ' 条权限记录');
-            $('#batch_delete_privileges').modal('show');
+            ArcheryUI.modal('batch_delete_privileges').show();
         }
 
         //批量变更/删除权限
@@ -351,8 +351,8 @@
                 },
                 success: function (data) {
                     if (data.status === 0) {
-                        $('#batch_modify_privileges').modal('hide');
-                        $('#batch_delete_privileges').modal('hide');
+                        ArcheryUI.modal('batch_modify_privileges').hide();
+                        ArcheryUI.modal('batch_delete_privileges').hide();
                         queryuserprivileges();
                     } else {
                         alert(data.msg);
@@ -403,8 +403,8 @@
                     },
                     success: function (data) {
                         if (data.status === 0) {
-                            $('#modify_privileges').modal('hide');
-                            $('#deleted_privileges').modal('hide');
+                            ArcheryUI.modal('modify_privileges').hide();
+                            ArcheryUI.modal('deleted_privileges').hide();
                             queryuserprivileges()
                         } else {
                             alert(data.msg)

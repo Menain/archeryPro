@@ -203,7 +203,7 @@
             },
             success: function (data) {
                 if (data.status === 0) {
-                    $("#sign-up").modal('hide');
+                    ArcheryUI.modal('sign-up').hide();
                     alert('注册成功, 请输入密码登录!');
                 } else {
                     alert(data.msg);
@@ -238,9 +238,7 @@
                     }
                 } else {
                     $('#wrongpwd-modal-body').html(data.msg);
-                    $('#wrongpwd-modal').modal({
-                        keyboard: true
-                    });
+                    ArcheryUI.modal('wrongpwd-modal').show();
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
